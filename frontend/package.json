@@ -1,0 +1,30 @@
+{
+  "name": "a0-strudel-studio-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@strudel/core": "1.2.6",
+    "@strudel/codemirror": "1.3.0",
+    "@strudel/webaudio": "1.3.0",
+    "@strudel/transpiler": "1.2.6",
+    "@strudel/mini": "1.2.6",
+    "@strudel/tonal": "1.2.6",
+    "@strudel/draw": "1.2.6",
+    "@strudel/midi": "1.3.0",
+    "@strudel/hydra": "1.2.6",
+    "@strudel/soundfonts": "1.3.0",
+    "@codemirror/state": "6.5.2",
+    "@codemirror/view": "6.38.1",
+    "@codemirror/commands": "6.8.1",
+    "@codemirror/search": "6.5.11",
+    "acorn": "8.19.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

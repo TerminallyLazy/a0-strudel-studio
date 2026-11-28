@@ -1,0 +1,3152 @@
+{
+  "inputs": {
+    "node_modules/fraction.js/dist/fraction.mjs": {
+      "bytes": 24396,
+      "imports": [],
+      "format": "esm"
+    },
+    "kabel-unavailable.js": {
+      "bytes": 303,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@strudel/core/dist/index.mjs": {
+      "bytes": 131148,
+      "imports": [
+        {
+          "path": "node_modules/fraction.js/dist/fraction.mjs",
+          "kind": "import-statement",
+          "original": "fraction.js"
+        },
+        {
+          "path": "kabel-unavailable.js",
+          "kind": "import-statement",
+          "original": "@kabelsalat/web"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@strudel/mini/dist/index.mjs": {
+      "bytes": 57190,
+      "imports": [
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@tonaljs/pitch-distance/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch-interval/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch-interval/dist/index.js": {
+      "bytes": 5042,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch-note/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch-note/dist/index.js": {
+      "bytes": 4105,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-note/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch-distance/dist/index.js": {
+      "bytes": 3555,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/abc-notation/dist/index.js": {
+      "bytes": 3131,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/array/dist/index.js": {
+      "bytes": 4400,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/collection/dist/index.js": {
+      "bytes": 3474,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pcset/dist/index.js": {
+      "bytes": 10167,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/collection/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/collection"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/chord-detect/node_modules/@tonaljs/chord-type/dist/index.js": {
+      "bytes": 14639,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/chord-detect/dist/index.js": {
+      "bytes": 6863,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/chord-detect/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 2751,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-interval/dist/index.js": {
+      "bytes": 4134,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-note/dist/index.js": {
+      "bytes": 3585,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-distance/dist/index.js": {
+      "bytes": 2891,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/core/dist/index.js": {
+      "bytes": 2110,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/chord-type/dist/index.js": {
+      "bytes": 8115,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/core/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/core"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale-type/dist/index.js": {
+      "bytes": 11029,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/chord/dist/index.js": {
+      "bytes": 5595,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        },
+        {
+          "path": "node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/core"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/core"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/duration-value/dist/index.js": {
+      "bytes": 4014,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/interval/node_modules/@tonaljs/pitch-interval/dist/index.js": {
+      "bytes": 4134,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/interval/dist/index.js": {
+      "bytes": 3832,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/interval/node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/key/node_modules/@tonaljs/chord-type/dist/index.js": {
+      "bytes": 14639,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/key/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/key/node_modules/@tonaljs/interval/dist/index.js": {
+      "bytes": 10815,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/key/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/key/node_modules/@tonaljs/chord/dist/index.js": {
+      "bytes": 59233,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        },
+        {
+          "path": "node_modules/@tonaljs/key/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/key/node_modules/@tonaljs/interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/midi/dist/index.js": {
+      "bytes": 7022,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/note/dist/index.js": {
+      "bytes": 17496,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/midi/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/midi"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/roman-numeral/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/roman-numeral/dist/index.js": {
+      "bytes": 4361,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/roman-numeral/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord-type/dist/index.js": {
+      "bytes": 14639,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/progression/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/progression/node_modules/@tonaljs/interval/dist/index.js": {
+      "bytes": 10815,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/progression/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord/dist/index.js": {
+      "bytes": 59233,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        },
+        {
+          "path": "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/progression/node_modules/@tonaljs/interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/progression/dist/index.js": {
+      "bytes": 5073,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord"
+        },
+        {
+          "path": "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/roman-numeral/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/roman-numeral"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/key/dist/index.js": {
+      "bytes": 29307,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/key/node_modules/@tonaljs/chord/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord"
+        },
+        {
+          "path": "node_modules/@tonaljs/note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/note"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/roman-numeral/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/roman-numeral"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/progression/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/progression"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/mode/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/mode/node_modules/@tonaljs/interval/dist/index.js": {
+      "bytes": 10815,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/mode/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/mode/dist/index.js": {
+      "bytes": 6022,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/collection/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/collection"
+        },
+        {
+          "path": "node_modules/@tonaljs/mode/node_modules/@tonaljs/interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/range/dist/index.js": {
+      "bytes": 2426,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/collection/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/collection"
+        },
+        {
+          "path": "node_modules/@tonaljs/midi/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/midi"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord-type/dist/index.js": {
+      "bytes": 14639,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale/node_modules/@tonaljs/pitch/dist/index.js": {
+      "bytes": 3673,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale/node_modules/@tonaljs/interval/dist/index.js": {
+      "bytes": 10815,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/scale/node_modules/@tonaljs/pitch/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-interval"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord/dist/index.js": {
+      "bytes": 59233,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale/node_modules/@tonaljs/interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/scale/dist/index.js": {
+      "bytes": 21977,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord"
+        },
+        {
+          "path": "node_modules/@tonaljs/chord-detect/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-detect"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/collection/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/collection"
+        },
+        {
+          "path": "node_modules/@tonaljs/note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/note"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-distance/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-distance"
+        },
+        {
+          "path": "node_modules/@tonaljs/pitch-note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pitch-note"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/time-signature/dist/index.js": {
+      "bytes": 3296,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@tonaljs/tonal/dist/index.js": {
+      "bytes": 4036,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/abc-notation/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/abc-notation"
+        },
+        {
+          "path": "node_modules/@tonaljs/array/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/array"
+        },
+        {
+          "path": "node_modules/@tonaljs/chord/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord"
+        },
+        {
+          "path": "node_modules/@tonaljs/chord-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/chord-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/collection/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/collection"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/core"
+        },
+        {
+          "path": "node_modules/@tonaljs/duration-value/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/duration-value"
+        },
+        {
+          "path": "node_modules/@tonaljs/interval/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/interval"
+        },
+        {
+          "path": "node_modules/@tonaljs/key/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/key"
+        },
+        {
+          "path": "node_modules/@tonaljs/midi/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/midi"
+        },
+        {
+          "path": "node_modules/@tonaljs/mode/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/mode"
+        },
+        {
+          "path": "node_modules/@tonaljs/note/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/note"
+        },
+        {
+          "path": "node_modules/@tonaljs/pcset/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/pcset"
+        },
+        {
+          "path": "node_modules/@tonaljs/progression/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/progression"
+        },
+        {
+          "path": "node_modules/@tonaljs/range/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/range"
+        },
+        {
+          "path": "node_modules/@tonaljs/roman-numeral/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/roman-numeral"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale"
+        },
+        {
+          "path": "node_modules/@tonaljs/scale-type/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/scale-type"
+        },
+        {
+          "path": "node_modules/@tonaljs/time-signature/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/time-signature"
+        },
+        {
+          "path": "node_modules/@tonaljs/core/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/core"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/getBestVoicing.js": {
+      "bytes": 511,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/tokenizeChord.js": {
+      "bytes": 398,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/voicingsInRange.js": {
+      "bytes": 2248,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/tonal/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/tonal"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/dictionaryVoicing.js",
+          "kind": "require-call",
+          "original": "./dictionaryVoicing"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/tokenizeChord.js",
+          "kind": "require-call",
+          "original": "./tokenizeChord"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/dictionaryVoicing.js": {
+      "bytes": 2967,
+      "imports": [
+        {
+          "path": "node_modules/chord-voicings/dist/getBestVoicing.js",
+          "kind": "require-call",
+          "original": "./getBestVoicing"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/voicingsInRange.js",
+          "kind": "require-call",
+          "original": "./voicingsInRange"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/minTopNoteDiff.js": {
+      "bytes": 605,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/tonal/dist/index.js",
+          "kind": "require-call",
+          "original": "@tonaljs/tonal"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/chord-voicings/dist/index.js": {
+      "bytes": 735,
+      "imports": [
+        {
+          "path": "node_modules/chord-voicings/dist/dictionaryVoicing.js",
+          "kind": "require-call",
+          "original": "./dictionaryVoicing"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/minTopNoteDiff.js",
+          "kind": "require-call",
+          "original": "./minTopNoteDiff"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/getBestVoicing.js",
+          "kind": "require-call",
+          "original": "./getBestVoicing"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/tokenizeChord.js",
+          "kind": "require-call",
+          "original": "./tokenizeChord"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@strudel/tonal/dist/index.mjs": {
+      "bytes": 27094,
+      "imports": [
+        {
+          "path": "node_modules/@tonaljs/tonal/dist/index.js",
+          "kind": "import-statement",
+          "original": "@tonaljs/tonal"
+        },
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/chord-voicings/dist/index.js",
+          "kind": "import-statement",
+          "original": "chord-voicings"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/feedbackdelay.mjs": {
+      "bytes": 931,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/audioContext.mjs": {
+      "bytes": 1340,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/logger.mjs": {
+      "bytes": 316,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/noise.mjs": {
+      "bytes": 2366,
+      "imports": [
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/nodePools.mjs": {
+      "bytes": 3099,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/util.mjs": {
+      "bytes": 4072,
+      "imports": [
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/helpers.mjs": {
+      "bytes": 20748,
+      "imports": [
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/noise.mjs",
+          "kind": "import-statement",
+          "original": "./noise.mjs"
+        },
+        {
+          "path": "node_modules/superdough/nodePools.mjs",
+          "kind": "import-statement",
+          "original": "./nodePools.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/reverbGen.mjs": {
+      "bytes": 4964,
+      "imports": [
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/reverb.mjs": {
+      "bytes": 1954,
+      "imports": [
+        {
+          "path": "node_modules/superdough/reverbGen.mjs",
+          "kind": "import-statement",
+          "original": "./reverbGen.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/vowel.mjs": {
+      "bytes": 3607,
+      "imports": [
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "studio-worklet:superdough-worklet": {
+      "bytes": 40065,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/nanostores/task/index.js": {
+      "bytes": 582,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/nanostores/clean-stores/index.js": {
+      "bytes": 433,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/task/index.js",
+          "kind": "import-statement",
+          "original": "../task/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/atom/index.js": {
+      "bytes": 2109,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/clean-stores/index.js",
+          "kind": "import-statement",
+          "original": "../clean-stores/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/lifecycle/index.js": {
+      "bytes": 4172,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/clean-stores/index.js",
+          "kind": "import-statement",
+          "original": "../clean-stores/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/computed/index.js": {
+      "bytes": 1370,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/atom/index.js",
+          "kind": "import-statement",
+          "original": "../atom/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/lifecycle/index.js",
+          "kind": "import-statement",
+          "original": "../lifecycle/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/deep-map/path.js": {
+      "bytes": 1413,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/nanostores/deep-map/index.js": {
+      "bytes": 463,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/atom/index.js",
+          "kind": "import-statement",
+          "original": "../atom/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/deep-map/path.js",
+          "kind": "import-statement",
+          "original": "./path.js"
+        },
+        {
+          "path": "node_modules/nanostores/deep-map/path.js",
+          "kind": "import-statement",
+          "original": "./path.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/keep-mount/index.js": {
+      "bytes": 63,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/nanostores/listen-keys/index.js": {
+      "bytes": 389,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/nanostores/map/index.js": {
+      "bytes": 507,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/atom/index.js",
+          "kind": "import-statement",
+          "original": "../atom/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/map-creator/index.js": {
+      "bytes": 846,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/clean-stores/index.js",
+          "kind": "import-statement",
+          "original": "../clean-stores/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/lifecycle/index.js",
+          "kind": "import-statement",
+          "original": "../lifecycle/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/map/index.js",
+          "kind": "import-statement",
+          "original": "../map/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/nanostores/index.js": {
+      "bytes": 622,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/atom/index.js",
+          "kind": "import-statement",
+          "original": "./atom/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/clean-stores/index.js",
+          "kind": "import-statement",
+          "original": "./clean-stores/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/computed/index.js",
+          "kind": "import-statement",
+          "original": "./computed/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/deep-map/index.js",
+          "kind": "import-statement",
+          "original": "./deep-map/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/keep-mount/index.js",
+          "kind": "import-statement",
+          "original": "./keep-mount/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/lifecycle/index.js",
+          "kind": "import-statement",
+          "original": "./lifecycle/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/listen-keys/index.js",
+          "kind": "import-statement",
+          "original": "./listen-keys/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/map-creator/index.js",
+          "kind": "import-statement",
+          "original": "./map-creator/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/map/index.js",
+          "kind": "import-statement",
+          "original": "./map/index.js"
+        },
+        {
+          "path": "node_modules/nanostores/task/index.js",
+          "kind": "import-statement",
+          "original": "./task/index.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/superdoughdata.mjs": {
+      "bytes": 6872,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/modulators.mjs": {
+      "bytes": 6880,
+      "imports": [
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/superdoughdata.mjs",
+          "kind": "import-statement",
+          "original": "./superdoughdata.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/sampler.mjs": {
+      "bytes": 11585,
+      "imports": [
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        },
+        {
+          "path": "node_modules/superdough/index.mjs",
+          "kind": "import-statement",
+          "original": "./index.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/superdoughoutput.mjs": {
+      "bytes": 8261,
+      "imports": [
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/wavetable.mjs": {
+      "bytes": 10097,
+      "imports": [
+        {
+          "path": "node_modules/superdough/index.mjs",
+          "kind": "import-statement",
+          "original": "./index.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/nodePools.mjs",
+          "kind": "import-statement",
+          "original": "./nodePools.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/superdough.mjs": {
+      "bytes": 31980,
+      "imports": [
+        {
+          "path": "node_modules/superdough/feedbackdelay.mjs",
+          "kind": "import-statement",
+          "original": "./feedbackdelay.mjs"
+        },
+        {
+          "path": "node_modules/superdough/reverb.mjs",
+          "kind": "import-statement",
+          "original": "./reverb.mjs"
+        },
+        {
+          "path": "node_modules/superdough/vowel.mjs",
+          "kind": "import-statement",
+          "original": "./vowel.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        },
+        {
+          "path": "studio-worklet:superdough-worklet",
+          "kind": "import-statement",
+          "original": "./worklets.mjs?audioworklet"
+        },
+        {
+          "path": "node_modules/superdough/nodePools.mjs",
+          "kind": "import-statement",
+          "original": "./nodePools.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/nanostores/index.js",
+          "kind": "import-statement",
+          "original": "nanostores"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/modulators.mjs",
+          "kind": "import-statement",
+          "original": "./modulators.mjs"
+        },
+        {
+          "path": "node_modules/superdough/sampler.mjs",
+          "kind": "import-statement",
+          "original": "./sampler.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/superdoughoutput.mjs",
+          "kind": "import-statement",
+          "original": "./superdoughoutput.mjs"
+        },
+        {
+          "path": "node_modules/superdough/wavetable.mjs",
+          "kind": "import-statement",
+          "original": "./wavetable.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/synth.mjs": {
+      "bytes": 15911,
+      "imports": [
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        },
+        {
+          "path": "node_modules/superdough/superdough.mjs",
+          "kind": "import-statement",
+          "original": "./superdough.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/noise.mjs",
+          "kind": "import-statement",
+          "original": "./noise.mjs"
+        },
+        {
+          "path": "node_modules/superdough/nodePools.mjs",
+          "kind": "import-statement",
+          "original": "./nodePools.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/zzfx_fork.mjs": {
+      "bytes": 3527,
+      "imports": [
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/zzfx.mjs": {
+      "bytes": 2772,
+      "imports": [
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        },
+        {
+          "path": "node_modules/superdough/superdough.mjs",
+          "kind": "import-statement",
+          "original": "./superdough.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/zzfx_fork.mjs",
+          "kind": "import-statement",
+          "original": "./zzfx_fork.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/dspworklet.mjs": {
+      "bytes": 2041,
+      "imports": [
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/index.mjs": {
+      "bytes": 1123,
+      "imports": [
+        {
+          "path": "node_modules/superdough/superdough.mjs",
+          "kind": "import-statement",
+          "original": "./superdough.mjs"
+        },
+        {
+          "path": "node_modules/superdough/sampler.mjs",
+          "kind": "import-statement",
+          "original": "./sampler.mjs"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/synth.mjs",
+          "kind": "import-statement",
+          "original": "./synth.mjs"
+        },
+        {
+          "path": "node_modules/superdough/zzfx.mjs",
+          "kind": "import-statement",
+          "original": "./zzfx.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/modulators.mjs",
+          "kind": "import-statement",
+          "original": "./modulators.mjs"
+        },
+        {
+          "path": "node_modules/superdough/dspworklet.mjs",
+          "kind": "import-statement",
+          "original": "./dspworklet.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/wavetable.mjs",
+          "kind": "import-statement",
+          "original": "./wavetable.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/supradough/dist/index.mjs": {
+      "bytes": 42645,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@strudel/draw/dist/index.mjs": {
+      "bytes": 19256,
+      "imports": [
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@strudel/webaudio/dist/index.mjs": {
+      "bytes": 16396,
+      "imports": [
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/superdough/index.mjs",
+          "kind": "import-statement",
+          "original": "superdough"
+        },
+        {
+          "path": "node_modules/superdough/index.mjs",
+          "kind": "import-statement",
+          "original": "superdough"
+        },
+        {
+          "path": "node_modules/supradough/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "supradough"
+        },
+        {
+          "path": "node_modules/@strudel/draw/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/draw"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@marijn/find-cluster-break/src/index.js": {
+      "bytes": 4270,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/state/dist/index.js": {
+      "bytes": 144541,
+      "imports": [
+        {
+          "path": "node_modules/@marijn/find-cluster-break/src/index.js",
+          "kind": "import-statement",
+          "original": "@marijn/find-cluster-break"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/style-mod/src/style-mod.js": {
+      "bytes": 7831,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/w3c-keyname/index.js": {
+      "bytes": 2630,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/crelt/index.js": {
+      "bytes": 951,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/view/dist/index.js": {
+      "bytes": 468857,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/style-mod/src/style-mod.js",
+          "kind": "import-statement",
+          "original": "style-mod"
+        },
+        {
+          "path": "node_modules/w3c-keyname/index.js",
+          "kind": "import-statement",
+          "original": "w3c-keyname"
+        },
+        {
+          "path": "node_modules/crelt/index.js",
+          "kind": "import-statement",
+          "original": "crelt"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@lezer/common/dist/index.js": {
+      "bytes": 86161,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@lezer/highlight/dist/index.js": {
+      "bytes": 29921,
+      "imports": [
+        {
+          "path": "node_modules/@lezer/common/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/common"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/streamparser/dist/index.js": {
+      "bytes": 5120,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/language/dist/index.js": {
+      "bytes": 97134,
+      "imports": [
+        {
+          "path": "node_modules/@lezer/common/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/common"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@lezer/highlight/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/highlight"
+        },
+        {
+          "path": "node_modules/style-mod/src/style-mod.js",
+          "kind": "import-statement",
+          "original": "style-mod"
+        },
+        {
+          "path": "node_modules/@codemirror/streamparser/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/streamparser"
+        },
+        {
+          "path": "node_modules/@codemirror/streamparser/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/streamparser"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/autocomplete/dist/index.js": {
+      "bytes": 90056,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/commands/dist/index.js": {
+      "bytes": 80946,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        },
+        {
+          "path": "node_modules/@lezer/common/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/common"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@lezer/lr/dist/index.js": {
+      "bytes": 73330,
+      "imports": [
+        {
+          "path": "node_modules/@lezer/common/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/common"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@lezer/javascript/dist/index.js": {
+      "bytes": 80820,
+      "imports": [
+        {
+          "path": "node_modules/@lezer/lr/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/lr"
+        },
+        {
+          "path": "node_modules/@lezer/highlight/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/highlight"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/lang-javascript/dist/index.js": {
+      "bytes": 20788,
+      "imports": [
+        {
+          "path": "node_modules/@lezer/javascript/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/javascript"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/autocomplete/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/autocomplete"
+        },
+        {
+          "path": "node_modules/@lezer/common/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/common"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nanostores/persistent/index.js": {
+      "bytes": 4728,
+      "imports": [
+        {
+          "path": "node_modules/nanostores/index.js",
+          "kind": "import-statement",
+          "original": "nanostores"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/search/dist/index.js": {
+      "bytes": 49034,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/crelt/index.js",
+          "kind": "import-statement",
+          "original": "crelt"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@replit/codemirror-emacs/dist/index.js": {
+      "bytes": 36619,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        },
+        {
+          "path": "node_modules/@codemirror/autocomplete/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/autocomplete"
+        },
+        {
+          "path": "node_modules/@codemirror/search/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/search"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@replit/codemirror-vim-core/vim.js": {
+      "bytes": 265477,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@replit/codemirror-vim/dist/index.js": {
+      "bytes": 59139,
+      "imports": [
+        {
+          "path": "node_modules/@replit/codemirror-vim-core/vim.js",
+          "kind": "import-statement",
+          "original": "@replit/codemirror-vim-core"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/search/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/search"
+        },
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/lint/node_modules/@codemirror/state/dist/index.js": {
+      "bytes": 147400,
+      "imports": [
+        {
+          "path": "node_modules/@marijn/find-cluster-break/src/index.js",
+          "kind": "import-statement",
+          "original": "@marijn/find-cluster-break"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/lint/node_modules/@codemirror/view/dist/index.js": {
+      "bytes": 501302,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/lint/node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/style-mod/src/style-mod.js",
+          "kind": "import-statement",
+          "original": "style-mod"
+        },
+        {
+          "path": "node_modules/w3c-keyname/index.js",
+          "kind": "import-statement",
+          "original": "w3c-keyname"
+        },
+        {
+          "path": "node_modules/crelt/index.js",
+          "kind": "import-statement",
+          "original": "crelt"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@codemirror/lint/dist/index.js": {
+      "bytes": 36600,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/lint/node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/lint/node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/crelt/index.js",
+          "kind": "import-statement",
+          "original": "crelt"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@replit/codemirror-vscode-keymap/dist/index.js": {
+      "bytes": 8549,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        },
+        {
+          "path": "node_modules/@codemirror/search/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/search"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        },
+        {
+          "path": "node_modules/@codemirror/autocomplete/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/autocomplete"
+        },
+        {
+          "path": "node_modules/@codemirror/lint/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/lint"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/acorn/dist/acorn.mjs": {
+      "bytes": 234658,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/estraverse/estraverse.js": {
+      "bytes": 26957,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/esutils/lib/ast.js": {
+      "bytes": 4728,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/esutils/lib/code.js": {
+      "bytes": 29610,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/esutils/lib/keyword.js": {
+      "bytes": 5616,
+      "imports": [
+        {
+          "path": "node_modules/esutils/lib/code.js",
+          "kind": "require-call",
+          "original": "./code"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/esutils/lib/utils.js": {
+      "bytes": 1527,
+      "imports": [
+        {
+          "path": "node_modules/esutils/lib/ast.js",
+          "kind": "require-call",
+          "original": "./ast"
+        },
+        {
+          "path": "node_modules/esutils/lib/code.js",
+          "kind": "require-call",
+          "original": "./code"
+        },
+        {
+          "path": "node_modules/esutils/lib/keyword.js",
+          "kind": "require-call",
+          "original": "./keyword"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/base64.js": {
+      "bytes": 1540,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/base64-vlq.js": {
+      "bytes": 4714,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/base64.js",
+          "kind": "require-call",
+          "original": "./base64"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/util.js": {
+      "bytes": 12950,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/array-set.js": {
+      "bytes": 3197,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/util.js",
+          "kind": "require-call",
+          "original": "./util"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/mapping-list.js": {
+      "bytes": 2339,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/util.js",
+          "kind": "require-call",
+          "original": "./util"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/source-map-generator.js": {
+      "bytes": 14356,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/base64-vlq.js",
+          "kind": "require-call",
+          "original": "./base64-vlq"
+        },
+        {
+          "path": "node_modules/source-map/lib/util.js",
+          "kind": "require-call",
+          "original": "./util"
+        },
+        {
+          "path": "node_modules/source-map/lib/array-set.js",
+          "kind": "require-call",
+          "original": "./array-set"
+        },
+        {
+          "path": "node_modules/source-map/lib/mapping-list.js",
+          "kind": "require-call",
+          "original": "./mapping-list"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/binary-search.js": {
+      "bytes": 4249,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/quick-sort.js": {
+      "bytes": 3616,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/source-map-consumer.js": {
+      "bytes": 40562,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/util.js",
+          "kind": "require-call",
+          "original": "./util"
+        },
+        {
+          "path": "node_modules/source-map/lib/binary-search.js",
+          "kind": "require-call",
+          "original": "./binary-search"
+        },
+        {
+          "path": "node_modules/source-map/lib/array-set.js",
+          "kind": "require-call",
+          "original": "./array-set"
+        },
+        {
+          "path": "node_modules/source-map/lib/base64-vlq.js",
+          "kind": "require-call",
+          "original": "./base64-vlq"
+        },
+        {
+          "path": "node_modules/source-map/lib/quick-sort.js",
+          "kind": "require-call",
+          "original": "./quick-sort"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/lib/source-node.js": {
+      "bytes": 13808,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/source-map-generator.js",
+          "kind": "require-call",
+          "original": "./source-map-generator"
+        },
+        {
+          "path": "node_modules/source-map/lib/util.js",
+          "kind": "require-call",
+          "original": "./util"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/source-map/source-map.js": {
+      "bytes": 405,
+      "imports": [
+        {
+          "path": "node_modules/source-map/lib/source-map-generator.js",
+          "kind": "require-call",
+          "original": "./lib/source-map-generator"
+        },
+        {
+          "path": "node_modules/source-map/lib/source-map-consumer.js",
+          "kind": "require-call",
+          "original": "./lib/source-map-consumer"
+        },
+        {
+          "path": "node_modules/source-map/lib/source-node.js",
+          "kind": "require-call",
+          "original": "./lib/source-node"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/escodegen/package.json": {
+      "bytes": 1757,
+      "imports": []
+    },
+    "node_modules/escodegen/escodegen.js": {
+      "bytes": 97065,
+      "imports": [
+        {
+          "path": "node_modules/estraverse/estraverse.js",
+          "kind": "require-call",
+          "original": "estraverse"
+        },
+        {
+          "path": "node_modules/esutils/lib/utils.js",
+          "kind": "require-call",
+          "original": "esutils"
+        },
+        {
+          "path": "node_modules/source-map/source-map.js",
+          "kind": "require-call",
+          "original": "source-map"
+        },
+        {
+          "path": "node_modules/escodegen/package.json",
+          "kind": "require-call",
+          "original": "./package.json"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/estree-walker/src/walker.js": {
+      "bytes": 1393,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/estree-walker/src/sync.js": {
+      "bytes": 3418,
+      "imports": [
+        {
+          "path": "node_modules/estree-walker/src/walker.js",
+          "kind": "import-statement",
+          "original": "./walker.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/estree-walker/src/async.js": {
+      "bytes": 3474,
+      "imports": [
+        {
+          "path": "node_modules/estree-walker/src/walker.js",
+          "kind": "import-statement",
+          "original": "./walker.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/estree-walker/src/index.js": {
+      "bytes": 806,
+      "imports": [
+        {
+          "path": "node_modules/estree-walker/src/sync.js",
+          "kind": "import-statement",
+          "original": "./sync.js"
+        },
+        {
+          "path": "node_modules/estree-walker/src/async.js",
+          "kind": "import-statement",
+          "original": "./async.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@strudel/transpiler/dist/index.mjs": {
+      "bytes": 10379,
+      "imports": [
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/@strudel/mini/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/mini"
+        },
+        {
+          "path": "node_modules/acorn/dist/acorn.mjs",
+          "kind": "import-statement",
+          "original": "acorn"
+        },
+        {
+          "path": "node_modules/escodegen/escodegen.js",
+          "kind": "import-statement",
+          "original": "escodegen"
+        },
+        {
+          "path": "node_modules/estree-walker/src/index.js",
+          "kind": "import-statement",
+          "original": "estree-walker"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@strudel/codemirror/dist/index.mjs": {
+      "bytes": 651363,
+      "imports": [
+        {
+          "path": "node_modules/@codemirror/autocomplete/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/autocomplete"
+        },
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        },
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        },
+        {
+          "path": "node_modules/@codemirror/lang-javascript/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/lang-javascript"
+        },
+        {
+          "path": "node_modules/@codemirror/language/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/language"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@nanostores/persistent/index.js",
+          "kind": "import-statement",
+          "original": "@nanostores/persistent"
+        },
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/@strudel/draw/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/draw"
+        },
+        {
+          "path": "node_modules/@strudel/tonal/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/tonal"
+        },
+        {
+          "path": "node_modules/@codemirror/search/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/search"
+        },
+        {
+          "path": "node_modules/@replit/codemirror-emacs/dist/index.js",
+          "kind": "import-statement",
+          "original": "@replit/codemirror-emacs"
+        },
+        {
+          "path": "node_modules/@replit/codemirror-vim/dist/index.js",
+          "kind": "import-statement",
+          "original": "@replit/codemirror-vim"
+        },
+        {
+          "path": "node_modules/@replit/codemirror-vim/dist/index.js",
+          "kind": "import-statement",
+          "original": "@replit/codemirror-vim"
+        },
+        {
+          "path": "node_modules/@replit/codemirror-vscode-keymap/dist/index.js",
+          "kind": "import-statement",
+          "original": "@replit/codemirror-vscode-keymap"
+        },
+        {
+          "path": "node_modules/@lezer/highlight/dist/index.js",
+          "kind": "import-statement",
+          "original": "@lezer/highlight"
+        },
+        {
+          "path": "node_modules/@strudel/transpiler/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/transpiler"
+        }
+      ],
+      "format": "esm"
+    },
+    "starter-samples.json": {
+      "bytes": 49579,
+      "imports": []
+    },
+    "tempo.js": {
+      "bytes": 1780,
+      "imports": [
+        {
+          "path": "node_modules/acorn/dist/acorn.mjs",
+          "kind": "import-statement",
+          "original": "acorn"
+        }
+      ],
+      "format": "esm"
+    },
+    "runtime.js": {
+      "bytes": 16378,
+      "imports": [
+        {
+          "path": "node_modules/@strudel/core/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/core"
+        },
+        {
+          "path": "node_modules/@strudel/mini/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/mini"
+        },
+        {
+          "path": "node_modules/@strudel/tonal/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/tonal"
+        },
+        {
+          "path": "node_modules/@strudel/webaudio/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/webaudio"
+        },
+        {
+          "path": "node_modules/@strudel/draw/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/draw"
+        },
+        {
+          "path": "node_modules/@strudel/codemirror/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/codemirror"
+        },
+        {
+          "path": "node_modules/@strudel/transpiler/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@strudel/transpiler"
+        },
+        {
+          "path": "node_modules/@codemirror/view/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/view"
+        },
+        {
+          "path": "node_modules/@codemirror/state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/state"
+        },
+        {
+          "path": "node_modules/@codemirror/commands/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/commands"
+        },
+        {
+          "path": "node_modules/@codemirror/search/dist/index.js",
+          "kind": "import-statement",
+          "original": "@codemirror/search"
+        },
+        {
+          "path": "starter-samples.json",
+          "kind": "import-statement",
+          "original": "./starter-samples.json"
+        },
+        {
+          "path": "tempo.js",
+          "kind": "import-statement",
+          "original": "./tempo.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "../webui/dist/runtime.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "runtime.js",
+      "inputs": {
+        "node_modules/@tonaljs/pitch-distance/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/pitch-interval/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/pitch-interval/dist/index.js": {
+          "bytesInOutput": 1859
+        },
+        "node_modules/@tonaljs/pitch-note/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/pitch-note/dist/index.js": {
+          "bytesInOutput": 1515
+        },
+        "node_modules/@tonaljs/pitch-distance/dist/index.js": {
+          "bytesInOutput": 826
+        },
+        "node_modules/@tonaljs/abc-notation/dist/index.js": {
+          "bytesInOutput": 1079
+        },
+        "node_modules/@tonaljs/array/dist/index.js": {
+          "bytesInOutput": 1169
+        },
+        "node_modules/@tonaljs/collection/dist/index.js": {
+          "bytesInOutput": 1011
+        },
+        "node_modules/@tonaljs/pcset/dist/index.js": {
+          "bytesInOutput": 2338
+        },
+        "node_modules/@tonaljs/chord-detect/node_modules/@tonaljs/chord-type/dist/index.js": {
+          "bytesInOutput": 6795
+        },
+        "node_modules/@tonaljs/chord-detect/dist/index.js": {
+          "bytesInOutput": 2143
+        },
+        "node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1423
+        },
+        "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-interval/dist/index.js": {
+          "bytesInOutput": 2047
+        },
+        "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-note/dist/index.js": {
+          "bytesInOutput": 1760
+        },
+        "node_modules/@tonaljs/core/node_modules/@tonaljs/pitch-distance/dist/index.js": {
+          "bytesInOutput": 1217
+        },
+        "node_modules/@tonaljs/core/dist/index.js": {
+          "bytesInOutput": 901
+        },
+        "node_modules/@tonaljs/chord-type/dist/index.js": {
+          "bytesInOutput": 5910
+        },
+        "node_modules/@tonaljs/scale-type/dist/index.js": {
+          "bytesInOutput": 6808
+        },
+        "node_modules/@tonaljs/chord/dist/index.js": {
+          "bytesInOutput": 2626
+        },
+        "node_modules/@tonaljs/duration-value/dist/index.js": {
+          "bytesInOutput": 1482
+        },
+        "node_modules/@tonaljs/interval/node_modules/@tonaljs/pitch-interval/dist/index.js": {
+          "bytesInOutput": 2047
+        },
+        "node_modules/@tonaljs/interval/dist/index.js": {
+          "bytesInOutput": 1893
+        },
+        "node_modules/@tonaljs/key/node_modules/@tonaljs/chord-type/dist/index.js": {
+          "bytesInOutput": 6795
+        },
+        "node_modules/@tonaljs/key/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/key/node_modules/@tonaljs/interval/dist/index.js": {
+          "bytesInOutput": 2461
+        },
+        "node_modules/@tonaljs/key/node_modules/@tonaljs/chord/dist/index.js": {
+          "bytesInOutput": 15136
+        },
+        "node_modules/@tonaljs/midi/dist/index.js": {
+          "bytesInOutput": 1774
+        },
+        "node_modules/@tonaljs/note/dist/index.js": {
+          "bytesInOutput": 4049
+        },
+        "node_modules/@tonaljs/roman-numeral/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/roman-numeral/dist/index.js": {
+          "bytesInOutput": 1413
+        },
+        "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord-type/dist/index.js": {
+          "bytesInOutput": 6795
+        },
+        "node_modules/@tonaljs/progression/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/progression/node_modules/@tonaljs/interval/dist/index.js": {
+          "bytesInOutput": 2461
+        },
+        "node_modules/@tonaljs/progression/node_modules/@tonaljs/chord/dist/index.js": {
+          "bytesInOutput": 15136
+        },
+        "node_modules/@tonaljs/progression/dist/index.js": {
+          "bytesInOutput": 1571
+        },
+        "node_modules/@tonaljs/key/dist/index.js": {
+          "bytesInOutput": 12279
+        },
+        "node_modules/@tonaljs/mode/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/mode/node_modules/@tonaljs/interval/dist/index.js": {
+          "bytesInOutput": 2461
+        },
+        "node_modules/@tonaljs/mode/dist/index.js": {
+          "bytesInOutput": 1689
+        },
+        "node_modules/@tonaljs/range/dist/index.js": {
+          "bytesInOutput": 533
+        },
+        "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord-type/dist/index.js": {
+          "bytesInOutput": 6795
+        },
+        "node_modules/@tonaljs/scale/node_modules/@tonaljs/pitch/dist/index.js": {
+          "bytesInOutput": 1149
+        },
+        "node_modules/@tonaljs/scale/node_modules/@tonaljs/interval/dist/index.js": {
+          "bytesInOutput": 2461
+        },
+        "node_modules/@tonaljs/scale/node_modules/@tonaljs/chord/dist/index.js": {
+          "bytesInOutput": 15136
+        },
+        "node_modules/@tonaljs/scale/dist/index.js": {
+          "bytesInOutput": 5649
+        },
+        "node_modules/@tonaljs/time-signature/dist/index.js": {
+          "bytesInOutput": 1260
+        },
+        "node_modules/@tonaljs/tonal/dist/index.js": {
+          "bytesInOutput": 1537
+        },
+        "node_modules/chord-voicings/dist/getBestVoicing.js": {
+          "bytesInOutput": 207
+        },
+        "node_modules/chord-voicings/dist/tokenizeChord.js": {
+          "bytesInOutput": 195
+        },
+        "node_modules/chord-voicings/dist/voicingsInRange.js": {
+          "bytesInOutput": 779
+        },
+        "node_modules/chord-voicings/dist/dictionaryVoicing.js": {
+          "bytesInOutput": 1979
+        },
+        "node_modules/chord-voicings/dist/minTopNoteDiff.js": {
+          "bytesInOutput": 292
+        },
+        "node_modules/chord-voicings/dist/index.js": {
+          "bytesInOutput": 352
+        },
+        "node_modules/estraverse/estraverse.js": {
+          "bytesInOutput": 11004
+        },
+        "node_modules/esutils/lib/ast.js": {
+          "bytesInOutput": 1682
+        },
+        "node_modules/esutils/lib/code.js": {
+          "bytesInOutput": 25971
+        },
+        "node_modules/esutils/lib/keyword.js": {
+          "bytesInOutput": 1848
+        },
+        "node_modules/esutils/lib/utils.js": {
+          "bytesInOutput": 87
+        },
+        "node_modules/source-map/lib/base64.js": {
+          "bytesInOutput": 363
+        },
+        "node_modules/source-map/lib/base64-vlq.js": {
+          "bytesInOutput": 557
+        },
+        "node_modules/source-map/lib/util.js": {
+          "bytesInOutput": 3396
+        },
+        "node_modules/source-map/lib/array-set.js": {
+          "bytesInOutput": 1046
+        },
+        "node_modules/source-map/lib/mapping-list.js": {
+          "bytesInOutput": 640
+        },
+        "node_modules/source-map/lib/source-map-generator.js": {
+          "bytesInOutput": 4699
+        },
+        "node_modules/source-map/lib/binary-search.js": {
+          "bytesInOutput": 448
+        },
+        "node_modules/source-map/lib/quick-sort.js": {
+          "bytesInOutput": 341
+        },
+        "node_modules/source-map/lib/source-map-consumer.js": {
+          "bytesInOutput": 11790
+        },
+        "node_modules/source-map/lib/source-node.js": {
+          "bytesInOutput": 3617
+        },
+        "node_modules/source-map/source-map.js": {
+          "bytesInOutput": 137
+        },
+        "node_modules/escodegen/package.json": {
+          "bytesInOutput": 1208
+        },
+        "node_modules/escodegen/escodegen.js": {
+          "bytesInOutput": 31900
+        },
+        "node_modules/@strudel/core/dist/index.mjs": {
+          "bytesInOutput": 91977
+        },
+        "node_modules/fraction.js/dist/fraction.mjs": {
+          "bytesInOutput": 7076
+        },
+        "kabel-unavailable.js": {
+          "bytesInOutput": 121
+        },
+        "node_modules/@strudel/mini/dist/index.mjs": {
+          "bytesInOutput": 41559
+        },
+        "node_modules/@strudel/tonal/dist/index.mjs": {
+          "bytesInOutput": 21816
+        },
+        "node_modules/@strudel/webaudio/dist/index.mjs": {
+          "bytesInOutput": 14110
+        },
+        "node_modules/superdough/feedbackdelay.mjs": {
+          "bytesInOutput": 633
+        },
+        "node_modules/superdough/audioContext.mjs": {
+          "bytesInOutput": 110
+        },
+        "node_modules/superdough/logger.mjs": {
+          "bytesInOutput": 125
+        },
+        "node_modules/superdough/noise.mjs": {
+          "bytesInOutput": 912
+        },
+        "node_modules/superdough/nodePools.mjs": {
+          "bytesInOutput": 809
+        },
+        "node_modules/superdough/util.mjs": {
+          "bytesInOutput": 1534
+        },
+        "node_modules/superdough/helpers.mjs": {
+          "bytesInOutput": 7264
+        },
+        "node_modules/superdough/reverbGen.mjs": {
+          "bytesInOutput": 1360
+        },
+        "node_modules/superdough/reverb.mjs": {
+          "bytesInOutput": 785
+        },
+        "node_modules/superdough/vowel.mjs": {
+          "bytesInOutput": 2350
+        },
+        "studio-worklet:superdough-worklet": {
+          "bytesInOutput": 40058
+        },
+        "node_modules/nanostores/atom/index.js": {
+          "bytesInOutput": 541
+        },
+        "node_modules/nanostores/index.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/nanostores/lifecycle/index.js": {
+          "bytesInOutput": 661
+        },
+        "node_modules/nanostores/map/index.js": {
+          "bytesInOutput": 217
+        },
+        "node_modules/superdough/superdoughdata.mjs": {
+          "bytesInOutput": 4693
+        },
+        "node_modules/superdough/modulators.mjs": {
+          "bytesInOutput": 2417
+        },
+        "node_modules/superdough/sampler.mjs": {
+          "bytesInOutput": 4500
+        },
+        "node_modules/superdough/superdoughoutput.mjs": {
+          "bytesInOutput": 3662
+        },
+        "node_modules/superdough/wavetable.mjs": {
+          "bytesInOutput": 4549
+        },
+        "node_modules/superdough/superdough.mjs": {
+          "bytesInOutput": 13260
+        },
+        "node_modules/superdough/index.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/superdough/synth.mjs": {
+          "bytesInOutput": 6422
+        },
+        "node_modules/superdough/zzfx_fork.mjs": {
+          "bytesInOutput": 817
+        },
+        "node_modules/superdough/zzfx.mjs": {
+          "bytesInOutput": 898
+        },
+        "node_modules/superdough/dspworklet.mjs": {
+          "bytesInOutput": 1517
+        },
+        "node_modules/supradough/dist/index.mjs": {
+          "bytesInOutput": 20175
+        },
+        "node_modules/@strudel/draw/dist/index.mjs": {
+          "bytesInOutput": 14209
+        },
+        "node_modules/@strudel/codemirror/dist/index.mjs": {
+          "bytesInOutput": 626445
+        },
+        "node_modules/@marijn/find-cluster-break/src/index.js": {
+          "bytesInOutput": 2333
+        },
+        "node_modules/@codemirror/state/dist/index.js": {
+          "bytesInOutput": 46326
+        },
+        "node_modules/style-mod/src/style-mod.js": {
+          "bytesInOutput": 2507
+        },
+        "node_modules/w3c-keyname/index.js": {
+          "bytesInOutput": 1520
+        },
+        "node_modules/crelt/index.js": {
+          "bytesInOutput": 611
+        },
+        "node_modules/@codemirror/view/dist/index.js": {
+          "bytesInOutput": 186900
+        },
+        "node_modules/@lezer/common/dist/index.js": {
+          "bytesInOutput": 21474
+        },
+        "node_modules/@lezer/highlight/dist/index.js": {
+          "bytesInOutput": 7178
+        },
+        "node_modules/@codemirror/streamparser/dist/index.js": {
+          "bytesInOutput": 1605
+        },
+        "node_modules/@codemirror/language/dist/index.js": {
+          "bytesInOutput": 23189
+        },
+        "node_modules/@codemirror/autocomplete/dist/index.js": {
+          "bytesInOutput": 35459
+        },
+        "node_modules/@codemirror/commands/dist/index.js": {
+          "bytesInOutput": 22580
+        },
+        "node_modules/@lezer/lr/dist/index.js": {
+          "bytesInOutput": 27054
+        },
+        "node_modules/@lezer/javascript/dist/index.js": {
+          "bytesInOutput": 77854
+        },
+        "node_modules/@codemirror/lang-javascript/dist/index.js": {
+          "bytesInOutput": 6567
+        },
+        "node_modules/@nanostores/persistent/index.js": {
+          "bytesInOutput": 773
+        },
+        "node_modules/@codemirror/search/dist/index.js": {
+          "bytesInOutput": 18960
+        },
+        "node_modules/@replit/codemirror-emacs/dist/index.js": {
+          "bytesInOutput": 10662
+        },
+        "node_modules/@replit/codemirror-vim-core/vim.js": {
+          "bytesInOutput": 95831
+        },
+        "node_modules/@replit/codemirror-vim/dist/index.js": {
+          "bytesInOutput": 27215
+        },
+        "node_modules/@codemirror/lint/node_modules/@codemirror/state/dist/index.js": {
+          "bytesInOutput": 46754
+        },
+        "node_modules/@codemirror/lint/node_modules/@codemirror/view/dist/index.js": {
+          "bytesInOutput": 169848
+        },
+        "node_modules/@codemirror/lint/dist/index.js": {
+          "bytesInOutput": 11173
+        },
+        "node_modules/@replit/codemirror-vscode-keymap/dist/index.js": {
+          "bytesInOutput": 3323
+        },
+        "node_modules/acorn/dist/acorn.mjs": {
+          "bytesInOutput": 122270
+        },
+        "node_modules/@strudel/transpiler/dist/index.mjs": {
+          "bytesInOutput": 7108
+        },
+        "node_modules/estree-walker/src/walker.js": {
+          "bytesInOutput": 309
+        },
+        "node_modules/estree-walker/src/sync.js": {
+          "bytesInOutput": 1297
+        },
+        "node_modules/estree-walker/src/index.js": {
+          "bytesInOutput": 66
+        },
+        "starter-samples.json": {
+          "bytesInOutput": 49580
+        },
+        "tempo.js": {
+          "bytesInOutput": 1223
+        },
+        "runtime.js": {
+          "bytesInOutput": 11115
+        }
+      },
+      "bytes": 2246835
+    }
+  }
+}

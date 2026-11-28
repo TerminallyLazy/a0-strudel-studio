@@ -1,0 +1,103 @@
+<html>
+<head>
+  <script type="module" src="/plugins/strudel_studio/webui/studio-store.js?v=2"></script>
+  <link rel="stylesheet" href="/plugins/strudel_studio/webui/studio.css?v=2">
+</head>
+<body>
+<div x-data class="studio-root">
+<template x-if="$store.strudelStudio && $store.rightCanvas?.isSurfaceMounted('strudel_studio')">
+<section class="strudel-studio surface-workspace" x-data="{s:$store.strudelStudio}" x-init="s.mount($el)" x-destroy="s.cleanup($el)" aria-label="Strudel Studio">
+  <header class="studio-top">
+    <span class="studio-mark" aria-label="Strudel Studio">꩜</span>
+    <button class="surface-button studio-icon" @click="s.toggleLibrary()" :aria-pressed="s.showLibrary" aria-label="Show library" title="Library"><x-icon name="library_music"></x-icon></button>
+    <input class="studio-title" aria-label="Piece name" x-model="s.title" maxlength="120">
+    <span class="studio-save-state" x-text="s.saveState" role="status"></span>
+    <button class="surface-button" @click="s.save()" :disabled="!s.loaded"><x-icon name="save"></x-icon><span>Save</span></button>
+    <button class="surface-button studio-icon" @click="s.showSettings=!s.showSettings" :aria-pressed="s.showSettings" aria-label="Studio preferences"><x-icon name="tune"></x-icon></button>
+    <button class="surface-button studio-icon" @click="s.toggleChat()" :aria-pressed="s.showChat" aria-label="Show Agent Zero" title="Agent Zero"><x-icon name="chat_bubble"></x-icon></button>
+  </header>
+  <div class="studio-transport">
+    <button class="surface-button studio-play" @click="s.play()" :disabled="!s.loaded"><x-icon name="play_arrow"></x-icon><span x-text="s.playing?'Update':'Play'"></span></button>
+    <button class="surface-button studio-icon" @click="s.stop()" :disabled="!s.loaded" aria-label="Stop" title="Stop"><x-icon name="stop"></x-icon></button>
+    <label class="studio-tempo">BPM<input type="number" min="20" max="300" x-model.number="s.bpm" @change="s.setTempo()" aria-label="Tempo in beats per minute" :disabled="!s.draftTempo.editable" :title="s.draftTempo.reason||'Draft tempo'"></label>
+    <label class="studio-beats">Beats/cycle<select x-model.number="s.beatsPerCycle" @change="s.setTempo()" aria-label="Beats per cycle" :disabled="!s.draftTempo.editable"><option>4</option><option>3</option><option>5</option><option>7</option><option>8</option></select></label>
+    <label class="studio-level"><x-icon name="volume_up"></x-icon><input type="range" min="0" max="1" step=".01" x-model.number="s.volume" @input.debounce.80ms="s.setLevel()" aria-label="Master volume"></label>
+    <button class="surface-button" :class="{'studio-recording':s.recording}" @click="s.record()" :disabled="!s.unlocked"><x-icon :name="s.recording?'stop_circle':'radio_button_checked'"></x-icon><span x-text="s.recording?'Finish':'Record'"></span></button>
+    <label class="studio-duration"><select x-model.number="s.recordingCycles" aria-label="Recording duration"><option value="8">8 cycles</option><option value="16">16 cycles</option><option value="32">32 cycles</option><option value="0">Until stopped</option></select></label>
+    <button class="surface-button studio-icon" @click="s.action('undo')" :disabled="!s.loaded" aria-label="Undo" title="Undo"><x-icon name="undo"></x-icon></button>
+    <button class="surface-button studio-icon" @click="s.action('redo')" :disabled="!s.loaded" aria-label="Redo" title="Redo"><x-icon name="redo"></x-icon></button>
+    <button class="surface-button studio-panic" @click="s.panic()" title="Stop all audio and recover your draft">Panic</button>
+  </div>
+  <div class="studio-preferences" x-show="s.showSettings">
+    <label>Theme<select x-model="s.theme" @change="s.setPreferences()"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    <label>Code size<input type="number" min="12" max="24" x-model.number="s.fontSize" @change="s.setPreferences()"></label>
+    <label><input type="checkbox" x-model="s.wrap" @change="s.setPreferences()">Wrap code</label>
+    <span :title="s.capabilities.midiReason">MIDI: unavailable in isolated frame</span>
+    <span :title="s.capabilities.hydraReason">Hydra: unavailable in this build</span>
+  </div>
+  <div class="studio-body" :class="{'has-library':s.showLibrary,'has-chat':s.showChat}">
+    <aside class="studio-library" x-show="s.showLibrary">
+      <nav class="studio-tabs" aria-label="Library"><button @click="s.libraryTab='pieces'" :aria-pressed="s.libraryTab==='pieces'">Pieces</button><button @click="s.libraryTab='sounds'" :aria-pressed="s.libraryTab==='sounds'">Sounds</button><button @click="s.libraryTab='scenes'" :aria-pressed="s.libraryTab==='scenes'">Scenes</button><button @click="s.libraryTab='help'" :aria-pressed="s.libraryTab==='help'">Help</button><button @click="s.libraryTab='koala'" :aria-pressed="s.libraryTab==='koala'">Koala</button></nav>
+      <div x-show="s.libraryTab==='pieces'" class="studio-library-content">
+        <button class="surface-button studio-wide" @click="s.newPiece()"><x-icon name="add"></x-icon>New piece</button>
+        <template x-for="piece in s.pieces" :key="piece.id"><button class="studio-piece" :class="{'is-selected':piece.id===s.piece}" @click="s.openPiece(piece.id)"><x-icon name="music_note"></x-icon><span x-text="piece.title"></span></button></template>
+        <details class="studio-details"><summary>Starter pieces</summary><template x-for="starter in s.starters" :key="starter.title"><button class="studio-piece" @click="s.newPiece(starter.code,starter.title)" x-text="starter.title"></button></template></details>
+        <details class="studio-details"><summary>Snippets</summary><template x-for="snippet in s.snippets" :key="snippet.title"><div class="studio-snippet"><button @click="s.insertCode(snippet.code)" x-text="snippet.title"></button><button @click="s.favorite(snippet)" :aria-label="'Favorite '+snippet.title" :aria-pressed="s.favorites.includes(snippet.title)"><x-icon :name="s.favorites.includes(snippet.title)?'star':'star_outline'"></x-icon></button></div></template></details>
+        <div class="studio-file-actions"><button @click="s.duplicate()">Duplicate</button><button @click="s.exportCode()">Export code</button><button @click="s.exportProject()">Export project</button><label>Import piece<input type="file" accept=".strudel,.js,.txt,.json" @change="s.importPiece($event)"></label><button @click="s.deletePiece()">Delete piece…</button></div>
+      </div>
+      <div x-show="s.libraryTab==='koala'" class="studio-library-content studio-koala">
+        <h3>Koala Sampler</h3>
+        <p>Take a loop into Koala, chop it, then bring the audio back.</p>
+        <button class="surface-button studio-wide" @click="s.askKoala()">Work with Agent Zero</button>
+        <button class="surface-button studio-wide" x-show="s.hasRecording" @click="s.keepTake()">Keep recording as sample</button>
+        <p class="studio-note">Choose a sample to prepare a handoff:</p>
+        <template x-for="asset in s.assets" :key="asset.id"><button class="studio-piece" @click="s.askKoala(asset)"><x-icon name="send"></x-icon><span x-text="asset.name"></span></button></template>
+        <p class="studio-note" x-show="!s.assets.length">Import audio in Sounds or record a short take first. Samples can be up to 12 MB.</p>
+        <p class="studio-note">Koala runs on your connected computer. Agent Zero uses its existing host access to transfer audio and operate the app. Export a pad or sequence as WAV to bring it back.</p>
+        <a href="https://manual.koalasampler.com/tablet/13-desktop/" target="_blank" rel="noopener">Koala desktop guide ↗</a>
+      </div>
+      <div x-show="s.libraryTab==='sounds'" class="studio-library-content">
+        <label class="studio-search">Find a sound<input type="search" x-model.debounce.120ms="s.query" placeholder="Synth or sample"></label>
+        <template x-for="sound in s.filteredSounds" :key="sound"><div class="studio-sound"><button @click="s.action('audition',{sound})" :aria-label="'Audition '+sound"><x-icon name="play_arrow"></x-icon></button><button @click="s.insertSound(sound)" :title="'Insert '+sound" x-text="sound"></button></div></template>
+        <p class="studio-note" x-show="!s.filteredSounds.length">No matching sounds.</p>
+        <details class="studio-details"><summary>Import samples</summary><p class="studio-note">WAV, MP3, Ogg or FLAC. Up to 12 MB each, 32 MB per piece.</p><label class="studio-search">Sample name<input x-model="s.sampleName" placeholder="From the filename"></label><label class="studio-upload">Choose audio<input type="file" accept=".wav,.mp3,.ogg,.flac" multiple @change="s.uploadSamples($event)" :disabled="s.importing"></label><label class="studio-search">HTTPS manifest<input type="url" x-model="s.manifestUrl" placeholder="https://…/samples.json"></label><button class="surface-button studio-wide" @click="s.loadManifest()" :disabled="s.importing||!s.manifestUrl">Import bank</button><p class="studio-note">Fetches sample bytes in your browser, without credentials. The host must allow CORS. Import only audio you can use.</p><span x-show="s.importing" role="status">Loading samples…</span></details>
+        <details class="studio-details" x-show="s.assets.length"><summary>Sample sources</summary><template x-for="asset in s.assets" :key="asset.id"><p class="studio-note"><strong x-text="asset.name"></strong><br><span x-text="asset.source"></span></p></template></details>
+      </div>
+      <div x-show="s.libraryTab==='scenes'" class="studio-library-content">
+        <label class="studio-search">Scene name<input x-model="s.sceneName" placeholder="Breakdown"></label><button class="surface-button studio-wide" @click="s.snapshot()"><x-icon name="bookmark_add"></x-icon>Keep snapshot</button>
+        <template x-for="scene in s.snapshots" :key="scene.id"><button class="studio-piece" @click="s.scenePreview=scene"><x-icon name="history"></x-icon><span x-text="scene.title"></span></button></template>
+        <div x-show="s.scenePreview" class="studio-scene-preview"><strong x-text="s.scenePreview?.title"></strong><pre x-text="s.scenePreview?s.diffScene(s.scenePreview):''"></pre><button class="surface-button" @click="s.restore(s.scenePreview)">Restore</button><button class="surface-button" @click="s.queueScene(s.scenePreview)" :disabled="!s.playing">Next cycle</button></div>
+        <p class="studio-note" x-show="s.queuedScene!==null" x-text="'Queued for cycle '+(Math.floor(s.queuedScene)+1)"></p>
+        <p class="studio-note" x-show="!s.snapshots.length">Keep a version before taking the music somewhere new.</p>
+      </div>
+      <div x-show="s.libraryTab==='help'" class="studio-library-content"><button class="surface-button studio-wide" x-show="s.referenceStatus==='error'" @click="s.loadReference()">Retry function help</button><p class="studio-note" x-show="s.referenceStatus==='loading'" role="status">Loading functions…</p><label class="studio-search">Find a function<input type="search" x-model.debounce.150ms="s.helpQuery" placeholder="scale, lpf, sometimes…"></label><template x-for="entry in s.helpResults" :key="entry.name"><button class="studio-piece" @click="s.helpEntry=entry" x-text="entry.name"></button></template><article class="studio-help" x-show="s.helpEntry"><h3 x-text="s.helpEntry?.name"></h3><p x-text="s.helpEntry?.description"></p><small x-text="s.helpEntry?.package"></small><template x-for="example in (s.helpEntry?.examples||[])" :key="example"><pre x-text="example"></pre></template><a href="https://strudel.cc/reference/" target="_blank" rel="noopener">Full reference ↗</a></article></div>
+    </aside>
+    <main class="studio-main">
+      <div class="studio-editor-heading"><span>Code</span><span class="studio-live" :class="{'is-playing':s.playing}" x-text="s.playing?'Playing':'Stopped'"></span><span x-show="s.playing && s.revision!==s.evaluatedRevision">Changes waiting</span><button @click="s.askSelection()"><x-icon name="chat_bubble"></x-icon><span x-text="s.selected?'Ask about selection':'Ask Agent Zero'"></span></button></div>
+      <div class="studio-loading" x-show="s.loading" role="status">Loading Strudel…<div></div><div></div><div></div></div>
+      <div class="studio-frame-host" x-show="!s.loading"></div>
+      <div class="studio-mixer" x-show="s.voices.length"><template x-for="voice in s.voices" :key="voice.name"><div><span x-text="voice.name.replace(/^\$/, '')"></span><button @click="s.action('voices',{operation:'mute',voice:voice.name})" :aria-pressed="voice.muted" :aria-label="'Mute '+voice.name">M</button><button @click="s.action('voices',{operation:'solo',voice:voice.name})" :aria-pressed="voice.solo" :aria-label="'Solo '+voice.name">S</button><input type="range" min="0" max="1" step=".01" :value="voice.level" @input.debounce.80ms="s.action('voices',{operation:'level',voice:voice.name,value:$event.target.value})" :aria-label="'Level for '+voice.name"></div></template></div>
+      <div class="studio-record-info" x-show="s.recordingInfo" x-text="s.recordingInfo?('WAV: '+s.recordingInfo.seconds.toFixed(2)+' s · '+s.recordingInfo.sampleRate+' Hz · '+s.recordingInfo.clippedSamples+' clipped samples'):''"></div>
+      <div class="studio-change" x-show="s.changeSummary"><span x-text="s.changeSummary"></span><button @click="s.action('undo');s.changeSummary=''">Undo</button><button @click="s.play()">Play update</button><button @click="s.changeSummary=''" aria-label="Dismiss change summary"><x-icon name="close"></x-icon></button></div>
+      <footer class="studio-status"><span x-text="s.connected?'Connected':'Disconnected'"></span><button x-show="!s.connected" @click="s.reconnect()">Reconnect</button><button x-show="!s.connected" @click="s.reconnect(true)">Take control</button><span x-text="'Cycle '+(Math.floor(s.cycle||0)+1)"></span><span x-text="s.selected?(s.selection.to-s.selection.from)+' selected':'Strudel'"></span><a href="https://strudel.cc/reference/" target="_blank" rel="noopener">Reference</a></footer>
+    </main>
+    <aside class="studio-chat" x-show="s.showChat" aria-label="Agent Zero conversation">
+      <header><strong>Agent Zero</strong><label class="studio-assist"><input type="checkbox" :checked="s.liveAssist" @change="s.setLiveAssist($event.target.checked)" :disabled="!s.unlocked" aria-describedby="studio-assist-description">Auto-play edits</label></header>
+      <p id="studio-assist-description" class="studio-assist-description" x-text="!s.unlocked?'Enable audio to auto-play agent edits.':s.liveAssist?'Agent edits play as soon as they arrive.':'Agent edits wait for Play / Update.'"></p>
+      <div class="studio-conversation" aria-live="polite" aria-relevant="additions text">
+        <div class="studio-chat-empty" x-show="!s.messages.length"><x-icon name="graphic_eq"></x-icon><p>Make something together.</p><button @click="s.question='Add a warm pad that fits this piece';s.askSelection()">Add a warm pad</button><button @click="s.question='Explain the selected pattern';s.askSelection()">Explain this pattern</button></div>
+        <template x-for="message in s.messages" :key="message.id"><article :class="{'is-user':message.type==='user'}"><span x-text="message.type==='user'?'You':'Agent Zero'"></span><div class="studio-markdown" x-html="message.html"></div></article></template>
+      </div>
+      <div class="studio-progress" x-show="s.progress && s.progress!=='Waiting for input'" x-text="s.progress"></div>
+      <div class="studio-queue" x-show="s.queuedMessages.length" aria-label="Queued messages">
+        <div class="studio-queue-heading"><span x-text="s.queuedMessages.length+' queued'"></span><button @click="s.sendQueued()">Send now</button></div>
+        <div class="studio-queue-items"><template x-for="item in s.queuedMessages" :key="item.id"><div><span x-text="item.text"></span><button @click="s.removeQueued(item.id)" aria-label="Remove queued message"><x-icon name="close"></x-icon></button></div></template></div>
+      </div>
+      <form class="studio-composer" @submit.prevent="s.ask()"><div class="studio-scope"><x-icon name="code"></x-icon><span x-text="s.selected?'Selected code':'Current piece'"></span></div><label class="studio-sr" for="strudel-question">Message Agent Zero</label><textarea id="strudel-question" class="studio-question" x-model="s.question" placeholder="What should we change?" rows="3" @keydown.enter="if(!$event.shiftKey){$event.preventDefault();s.ask()}"></textarea><button class="surface-button studio-send" type="submit" :disabled="s.busy || !s.question.trim() || !s.loaded"><span x-text="s.sendLabel">Send</span><x-icon name="arrow_upward"></x-icon></button></form>
+    </aside>
+  </div>
+</section>
+</template>
+</div>
+</body>
+</html>

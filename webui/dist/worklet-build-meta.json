@@ -1,0 +1,152 @@
+{
+  "inputs": {
+    "node_modules/superdough/ola-processor.js": {
+      "bytes": 6544,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/fft.js": {
+      "bytes": 14131,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/audioContext.mjs": {
+      "bytes": 1340,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/logger.mjs": {
+      "bytes": 316,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/noise.mjs": {
+      "bytes": 2366,
+      "imports": [
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/nodePools.mjs": {
+      "bytes": 3099,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/util.mjs": {
+      "bytes": 4072,
+      "imports": [
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/superdough/helpers.mjs": {
+      "bytes": 20748,
+      "imports": [
+        {
+          "path": "node_modules/superdough/audioContext.mjs",
+          "kind": "import-statement",
+          "original": "./audioContext.mjs"
+        },
+        {
+          "path": "node_modules/superdough/logger.mjs",
+          "kind": "import-statement",
+          "original": "./logger.mjs"
+        },
+        {
+          "path": "node_modules/superdough/noise.mjs",
+          "kind": "import-statement",
+          "original": "./noise.mjs"
+        },
+        {
+          "path": "node_modules/superdough/nodePools.mjs",
+          "kind": "import-statement",
+          "original": "./nodePools.mjs"
+        },
+        {
+          "path": "node_modules/superdough/util.mjs",
+          "kind": "import-statement",
+          "original": "./util.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "kabel-ugens-unavailable.js": {
+      "bytes": 98,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/superdough/worklets.mjs": {
+      "bytes": 46673,
+      "imports": [
+        {
+          "path": "node_modules/superdough/ola-processor.js",
+          "kind": "import-statement",
+          "original": "./ola-processor"
+        },
+        {
+          "path": "node_modules/superdough/fft.js",
+          "kind": "import-statement",
+          "original": "./fft.js"
+        },
+        {
+          "path": "node_modules/superdough/helpers.mjs",
+          "kind": "import-statement",
+          "original": "./helpers.mjs"
+        },
+        {
+          "path": "kabel-ugens-unavailable.js",
+          "kind": "import-statement",
+          "original": "@kabelsalat/lib/src/ugens.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "worklets.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "node_modules/superdough/worklets.mjs",
+      "inputs": {
+        "node_modules/superdough/ola-processor.js": {
+          "bytesInOutput": 3289
+        },
+        "node_modules/superdough/fft.js": {
+          "bytesInOutput": 4205
+        },
+        "node_modules/superdough/logger.mjs": {
+          "bytesInOutput": 49
+        },
+        "node_modules/superdough/nodePools.mjs": {
+          "bytesInOutput": 29
+        },
+        "node_modules/superdough/util.mjs": {
+          "bytesInOutput": 42
+        },
+        "node_modules/superdough/helpers.mjs": {
+          "bytesInOutput": 1025
+        },
+        "kabel-ugens-unavailable.js": {
+          "bytesInOutput": 10
+        },
+        "node_modules/superdough/worklets.mjs": {
+          "bytesInOutput": 21354
+        }
+      },
+      "bytes": 30015
+    }
+  }
+}

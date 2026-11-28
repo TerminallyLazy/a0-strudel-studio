@@ -1,0 +1,906 @@
+[
+  {
+    "name": "@codemirror/autocomplete",
+    "version": "6.20.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/autocomplete/-/autocomplete-6.20.4.tgz",
+    "integrity": "sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/commands",
+    "version": "6.8.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.8.1.tgz",
+    "integrity": "sha512-KlGVYufHMQzxbdQONiLyGQDUW0itrLZwq3CcY7xpv9ZLRHqzkBSoteocBHtMCoY7/Ci4xhzSrToIeLg7FxHuaw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/lang-javascript",
+    "version": "6.2.5",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/lang-javascript/-/lang-javascript-6.2.5.tgz",
+    "integrity": "sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/language",
+    "version": "6.13.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/language/-/language-6.13.1.tgz",
+    "integrity": "sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/lint",
+    "version": "6.9.8",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/lint/-/lint-6.9.8.tgz",
+    "integrity": "sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/state",
+    "version": "6.7.6",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/state/-/state-6.7.6.tgz",
+    "integrity": "sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/view",
+    "version": "6.44.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/view/-/view-6.44.2.tgz",
+    "integrity": "sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/search",
+    "version": "6.5.11",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/search/-/search-6.5.11.tgz",
+    "integrity": "sha512-KmWepDE6jUdL6n8cAAqIpRmLPBZ5ZKnicE8oGU/s3QrAVID+0VhLFrzUucVKHG5035/BSykhExDL/Xm7dHthiA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/state",
+    "version": "6.5.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/state/-/state-6.5.2.tgz",
+    "integrity": "sha512-FVqsPqtPWKVVL3dPSxy8wEF/ymIEuVzF1PK3VbUgrxXpJUSHQWWZz4JMToquRxnkw+36LTamCZG2iua2Ptq0fA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/streamparser",
+    "version": "6.0.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/streamparser/-/streamparser-6.0.0.tgz",
+    "integrity": "sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@codemirror/view",
+    "version": "6.38.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@codemirror/view/-/view-6.38.1.tgz",
+    "integrity": "sha512-RmTOkE7hRU3OVREqFVITWHz6ocgBjv08GoePscAakgVQfciA3SGCEk7mb9IzwW61cKKmlTpHXG6DUE5Ubx+MGQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@lezer/common",
+    "version": "1.5.7",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@lezer/common/-/common-1.5.7.tgz",
+    "integrity": "sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@lezer/highlight",
+    "version": "1.2.5",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@lezer/highlight/-/highlight-1.2.5.tgz",
+    "integrity": "sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@lezer/javascript",
+    "version": "1.5.7",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@lezer/javascript/-/javascript-1.5.7.tgz",
+    "integrity": "sha512-o3Rn+TzKuN25sdILOZFXi8hz4K/ed4OK0I+QrAi7Zzn3tXRBZmfsQrZpLX47ZYK/rZU8Vu4jLkz4SOSYRzBfjw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@lezer/lr",
+    "version": "1.4.13",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@lezer/lr/-/lr-1.4.13.tgz",
+    "integrity": "sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@marijn/find-cluster-break",
+    "version": "1.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.4.tgz",
+    "integrity": "sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@nanostores/persistent",
+    "version": "0.10.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@nanostores/persistent/-/persistent-0.10.2.tgz",
+    "integrity": "sha512-BEndnLhRC+yP7gXTESepBbSj8XNl8OXK9hu4xAgKC7MWJHKXnEqJMqY47LUyHxK6vYgFnisyHmqq+vq8AUFyIg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@replit/codemirror-emacs",
+    "version": "6.1.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@replit/codemirror-emacs/-/codemirror-emacs-6.1.0.tgz",
+    "integrity": "sha512-74DITnht6Cs6sHg02PQ169IKb1XgtyhI9sLD0JeOFco6Ds18PT+dkD8+DgXBDokne9UIFKsBbKPnpFRAz60/Lw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@replit/codemirror-vim",
+    "version": "6.4.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@replit/codemirror-vim/-/codemirror-vim-6.4.0.tgz",
+    "integrity": "sha512-t9UMDNhkmeAkl0uRbiJVotv97bGD6mf4GyJJoEbrjUqa/Pov0s9eL+4AaI0Xto3OGri17i9qwIpT0JbVlVXt8A==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@replit/codemirror-vim-core",
+    "version": "0.1.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@replit/codemirror-vim-core/-/codemirror-vim-core-0.1.0.tgz",
+    "integrity": "sha512-1i6EBKpcNfDKvTmTh6N6g9lL6udD5t+uFNh4JCqozRnVlvUGOps7h/QzS2ne4zcvPUjvApKpmcP7Grc3fNbZiQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@replit/codemirror-vscode-keymap",
+    "version": "6.0.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@replit/codemirror-vscode-keymap/-/codemirror-vscode-keymap-6.0.2.tgz",
+    "integrity": "sha512-j45qTwGxzpsv82lMD/NreGDORFKSctMDVkGRopaP+OrzSzv+pXDQuU3LnFvKpasyjVT0lf+PKG1v2DSCn/vxxg==",
+    "license_files": [
+      "See distribution licenses/replit-keymap-MIT.txt"
+    ]
+  },
+  {
+    "name": "@strudel/codemirror",
+    "version": "1.3.0",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/codemirror/-/codemirror-1.3.0.tgz",
+    "integrity": "sha512-Bv6TkmaCtyjbPY/G9r214vQq4VyAp4ZQuTQS60zjlp2YXbYJX4H7piM+roOEqczR4lqE4yYxfdg83jEubY+1zA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/core",
+    "version": "1.2.6",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/core/-/core-1.2.6.tgz",
+    "integrity": "sha512-FA5Kxv3U+UhNRLIeuEpXck2o2J5AjHZbkAdSAK9Q2N3Az1G9Vnc+bXXfgDFyY3yRH9mXXQvTerz8jr876pGGng==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/draw",
+    "version": "1.2.6",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/draw/-/draw-1.2.6.tgz",
+    "integrity": "sha512-7UPJ4xgDi2bt12KWSVAEt4rZjcOajxhHBJikvNA3LQT5IA/FTfD+TRSNu0CSB7zhmFM0Njgq6t7ttgsC8fdKCg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/mini",
+    "version": "1.2.6",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/mini/-/mini-1.2.6.tgz",
+    "integrity": "sha512-I5GFPLHI3TPcJuD2RdDcurA+lTogaSQ0TB+EimKTgEtSAbU6ZMEkSUOXZIFO5eaAcJcMucgKaBcmTKpD4oZjPA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/tonal",
+    "version": "1.2.6",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/tonal/-/tonal-1.2.6.tgz",
+    "integrity": "sha512-I2ev0IJFmqvDt/vFkL8vIDXNanK5EZF+MNhlio3nHt1d6ngZZJyCNzC1OxoaiQKxZNN7+mpGIC3Cx/zcBC3weQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/transpiler",
+    "version": "1.2.6",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/transpiler/-/transpiler-1.2.6.tgz",
+    "integrity": "sha512-NzmyQDS4BqjafOPzHGFowxILDx3ZRAPD47YszxNaPB7PggMA2rMo9t3rLz80G0GxA0ZAyMbVMR3px9jDWnJ5hg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@strudel/webaudio",
+    "version": "1.3.0",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/@strudel/webaudio/-/webaudio-1.3.0.tgz",
+    "integrity": "sha512-H23KJfxA5l2woG0TwNf+VMvjbj9SwR1y1qgzJW26Z35/9c5pbVs2IHPUpFwP0dWoA/4dmG2cmTMwI1e/TL8kGA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/abc-notation",
+    "version": "4.9.7",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/abc-notation/-/abc-notation-4.9.7.tgz",
+    "integrity": "sha512-oUS4J6kCE7tri1Ucv+xTGfai3QhvlAV2Vy/l52YVVXRFOeZdCo2MXgM3cd1v65wTI3UeFPtx0TiDbAuDNSZg7A==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/array",
+    "version": "4.8.9",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/array/-/array-4.8.9.tgz",
+    "integrity": "sha512-ITZQ0tuN2ca1CkwfBGZfHtPeWG8MDNpGFGURY1EUPsvl4Kc8AJJVn+vBj9JntVCSGY6p830RROe6lNG9EucOuA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord",
+    "version": "4.10.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord/-/chord-4.10.2.tgz",
+    "integrity": "sha512-Zlqtq6c6T4y+EqvwHRQp9icEjHqyniCpnIwwCFg5amgAQwXmWzarouOOSmcdJ1Is92eEvcPVuCoLiVUtajS30A==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-detect",
+    "version": "4.11.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-detect/-/chord-detect-4.11.2.tgz",
+    "integrity": "sha512-4peW4x91q4klzbc5VY/0FYa32kKowIlLzcEAPP6hc28WE1JejllBONG8Wtm+Zr9PmzwvODP3XQOgnT16uiL0fQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-type",
+    "version": "5.4.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-type/-/chord-type-5.4.2.tgz",
+    "integrity": "sha512-7DpsWpS6EXzk1pHwtMISGbh58lcdPaVr9fra/SR75/xaMYZZ2PMkJwMxDg1zyrL5DPMNeAftu83GkWI3U7iPkw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-type",
+    "version": "4.8.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-type/-/chord-type-4.8.2.tgz",
+    "integrity": "sha512-GzSTjQmZjkUdPhyesFDeJbxpW8R7L/bAE34E8ApGAh9FMcKYpRdX3Tn+gkluRsXOiRMfW07p3E0Adx4bjtyN+Q==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/collection",
+    "version": "4.9.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/collection/-/collection-4.9.3.tgz",
+    "integrity": "sha512-3CMoy41qlW37+iem7RbCHugiTv2nTkCVTt1xoZ/gYi9pkhLhdr2RlchGqly7njAXFfh7b/Wh8TCOs0TwedpbdA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/core",
+    "version": "4.10.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/core/-/core-4.10.4.tgz",
+    "integrity": "sha512-PhGlQ2Js6rFQ6CufkSiBpEJoPS8QIIhbXSXhT4U+5ffqckli+YBZRN24vjZ4AEKuX8xoYDmCCbl+r6agauvzmw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-distance",
+    "version": "5.0.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-distance/-/pitch-distance-5.0.2.tgz",
+    "integrity": "sha512-DPxfGJCf4BvfIVRxl2v142tuCKIziM6PomOBT0/s7U5o+Z5qFAIW0tNx/MKyL83guV74p+XIf5VI0w1flmXxDA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-interval",
+    "version": "5.0.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-interval/-/pitch-interval-5.0.2.tgz",
+    "integrity": "sha512-bQmxeenRFNuuABs9mDc+bSUp3ySGw8I49pHMoGDdCcro9n3MDN8IsSwhvKoGOYErFMx76rNn1t+7WL8ukpvX5w==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-note",
+    "version": "5.0.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-note/-/pitch-note-5.0.3.tgz",
+    "integrity": "sha512-JsPgqPa8VZdZtfwvgoHJz996BZqzvlnRxUF6c/Q9q8E0iq30UHBEid0Y6XldK+h6tuIENsG3a9jyvNNxRqIeYw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/duration-value",
+    "version": "4.9.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/duration-value/-/duration-value-4.9.2.tgz",
+    "integrity": "sha512-tE2nNWLWr3QTuYMb1PtY6aRjHkuGKOcgRw//0R0KEoxGtowppDx1w6bgFq7beKBdo657LakJ/TrBAUne8U55CA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/interval",
+    "version": "4.8.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/interval/-/interval-4.8.2.tgz",
+    "integrity": "sha512-9SEuJuqFdmu9lnvMmJtxbReQcQvZ1YHXhCcxaF6Re23/w+BqiJvvkvNZhfWH+n1+g0uaSdTsuvMfamp7hAvPMw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-interval",
+    "version": "5.0.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-interval/-/pitch-interval-5.0.2.tgz",
+    "integrity": "sha512-bQmxeenRFNuuABs9mDc+bSUp3ySGw8I49pHMoGDdCcro9n3MDN8IsSwhvKoGOYErFMx76rNn1t+7WL8ukpvX5w==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/key",
+    "version": "4.13.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/key/-/key-4.13.0.tgz",
+    "integrity": "sha512-MON2dXtgERr32dQemnSsJPvD1e/y/Md+Q7VT+TYjGny50RoP89m3K5+8VbZjhUOMXvvL58G+qHJ7Q6JPkuGxVQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord",
+    "version": "6.8.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord/-/chord-6.8.0.tgz",
+    "integrity": "sha512-mTAMqvEz9kNZZlZr2sC0mPzK351kynMcyYGRXm7xSy6IYX6Wh7aY89noXgXuP6Nah6TJBfFaUrbtv4icVsQvVg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-type",
+    "version": "5.4.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-type/-/chord-type-5.4.2.tgz",
+    "integrity": "sha512-7DpsWpS6EXzk1pHwtMISGbh58lcdPaVr9fra/SR75/xaMYZZ2PMkJwMxDg1zyrL5DPMNeAftu83GkWI3U7iPkw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/interval",
+    "version": "5.2.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/interval/-/interval-5.2.0.tgz",
+    "integrity": "sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/midi",
+    "version": "4.11.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/midi/-/midi-4.11.2.tgz",
+    "integrity": "sha512-wvc4cCLq6tBjqyb5z6OW2vfRKZiEb8C5N0uBIgqjOfJBGjwzMTdm/n/5W+LMj2zAVl714qV52BXv6FdboOx2CQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/mode",
+    "version": "4.9.10",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/mode/-/mode-4.9.10.tgz",
+    "integrity": "sha512-5hG5Hq3cG6x3nixPDaKc5jSt0o30Ex+sRvfx3Tc8UvTbtBWfbeciV0n7PuPfE4khM46npzUYHrjpl5LIlYO6og==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/interval",
+    "version": "5.2.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/interval/-/interval-5.2.0.tgz",
+    "integrity": "sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/note",
+    "version": "4.14.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/note/-/note-4.14.0.tgz",
+    "integrity": "sha512-292sw0DQnyDTHZ7uzDwUj4pfCklK2SrR4EeLJvSvL5yXEcMYHnQeltx1XS6iqi7I9HaMwJUW7/zgxkVtgXoeJA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pcset",
+    "version": "4.10.8",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pcset/-/pcset-4.10.8.tgz",
+    "integrity": "sha512-yKUfvXaTISAFKq4Iq/35zOJlEAgspg0cmLzCNkXkJuxbS7lLETUupVg8pSHs+yM6xMiUzSzlbIbJgstZHT8KDw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.1.tgz",
+    "integrity": "sha512-5HYkF4hGY0jS2y5V3Hf5gNFXX46kT4cAcI7JLEn+qQb9N1dU9Gz9koI9di0mD1Tbam+kviceiCsJl4WX/FqYjA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-distance",
+    "version": "5.1.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-distance/-/pitch-distance-5.1.3.tgz",
+    "integrity": "sha512-hYtN1R/mQl1YWob+2fhuwcCFTvXPT+UHeV+S8nHgKL6lNXTTkADlwzaYFLF6i8RNJqvoYwWVEvUfBS765jLEPA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-interval",
+    "version": "6.4.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-interval/-/pitch-interval-6.4.1.tgz",
+    "integrity": "sha512-6hqxmJTdO1e4ymqthvg9rh6vN69/h10YwZBGy6XFwan9uCNsrupRHmLRUzCyWe8KGjQTlwjvaO6V+kze7rPqOQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch-note",
+    "version": "6.2.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch-note/-/pitch-note-6.2.1.tgz",
+    "integrity": "sha512-X//gd5GSa+i78+0hP872qqTbY6ATFHBKIriL9JxTWvTX6ou5tLdSVKR4gwj/3xuyHQ+JLpOLLyLwXp5nlxLHiw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/progression",
+    "version": "4.11.9",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/progression/-/progression-4.11.9.tgz",
+    "integrity": "sha512-eO8EJr6Tbtc3iDCutwLyMjMUCcbjSHdpOlgAMod8veEcNBZiWc7rSnBEvMm+Luj58hsNcz3QvMlyk6fU1DqJyA==",
+    "license_files": [
+      "See distribution licenses/tonal-progression-MIT.txt"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord",
+    "version": "6.8.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord/-/chord-6.8.0.tgz",
+    "integrity": "sha512-mTAMqvEz9kNZZlZr2sC0mPzK351kynMcyYGRXm7xSy6IYX6Wh7aY89noXgXuP6Nah6TJBfFaUrbtv4icVsQvVg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-type",
+    "version": "5.4.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-type/-/chord-type-5.4.2.tgz",
+    "integrity": "sha512-7DpsWpS6EXzk1pHwtMISGbh58lcdPaVr9fra/SR75/xaMYZZ2PMkJwMxDg1zyrL5DPMNeAftu83GkWI3U7iPkw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/interval",
+    "version": "5.2.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/interval/-/interval-5.2.0.tgz",
+    "integrity": "sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/range",
+    "version": "4.9.10",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/range/-/range-4.9.10.tgz",
+    "integrity": "sha512-hYNDVGF2NZMA9X6RJbmdD/mEunIek3dsaBqT7WDNlNqZ4dQBiZKXnHgj3hm/jLkjIQ8+NTs5v7YzwQxzx4RPvA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/roman-numeral",
+    "version": "4.10.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/roman-numeral/-/roman-numeral-4.10.3.tgz",
+    "integrity": "sha512-A/Mi59CImFz7akCNZdsayXxJR6teUN7C96/JHGcfP9hQO2aTBcfy1HA/iod1boh67x4mpsUIM54XaL3fin1CZA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/scale",
+    "version": "4.16.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/scale/-/scale-4.16.1.tgz",
+    "integrity": "sha512-EM9dQctm9vL3GO/p/OBGNqAtUYWWmH1mo2cd7ZErU1UyXjrQRtkObgNTy5N8saeTifQ1vsZsb3W4ByMgZWZwFw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord",
+    "version": "6.8.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord/-/chord-6.8.0.tgz",
+    "integrity": "sha512-mTAMqvEz9kNZZlZr2sC0mPzK351kynMcyYGRXm7xSy6IYX6Wh7aY89noXgXuP6Nah6TJBfFaUrbtv4icVsQvVg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/chord-type",
+    "version": "5.4.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/chord-type/-/chord-type-5.4.2.tgz",
+    "integrity": "sha512-7DpsWpS6EXzk1pHwtMISGbh58lcdPaVr9fra/SR75/xaMYZZ2PMkJwMxDg1zyrL5DPMNeAftu83GkWI3U7iPkw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/interval",
+    "version": "5.2.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/interval/-/interval-5.2.0.tgz",
+    "integrity": "sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/pitch",
+    "version": "5.0.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/pitch/-/pitch-5.0.4.tgz",
+    "integrity": "sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/scale-type",
+    "version": "4.10.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/scale-type/-/scale-type-4.10.2.tgz",
+    "integrity": "sha512-cQFXQwam+6zYu04tOKDnscztfGi4Okv6Y9MeK/CL0Bkbtma/mmtkwjssxqZGemdup28NtCQYKHmHSSm+RHXlBg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/time-signature",
+    "version": "4.10.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/time-signature/-/time-signature-4.10.3.tgz",
+    "integrity": "sha512-xXtwKloDp5msxUnOWjlqklhqFO+0m3Ks7phXis1TezUWaFXPZNvXk6DuJcMv6KkajMEXJBAtVUY/Ycxj2BrhKA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@tonaljs/tonal",
+    "version": "4.10.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@tonaljs/tonal/-/tonal-4.10.0.tgz",
+    "integrity": "sha512-F2T9Fiy+j0MVped89kCrX1XF68mQOLUnny4pDOHrIf+OkrjtLQOzzaSOrX1tx0o72WUwQm1knz6D1d57b9X1HA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "acorn",
+    "version": "8.19.0",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
+    "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "chord-voicings",
+    "version": "0.0.1",
+    "license": "ISC",
+    "source": "https://registry.npmjs.org/chord-voicings/-/chord-voicings-0.0.1.tgz",
+    "integrity": "sha512-SutgB/4ynkkuiK6qdQ/k3QvCFcH0Vj8Ch4t6LbRyRQbVzP/TOztiCk3kvXd516UZ6fqk7ijDRELEFcKN+6V8sA==",
+    "license_files": [
+      "See distribution licenses/chord-voicings-ISC.txt"
+    ]
+  },
+  {
+    "name": "crelt",
+    "version": "1.0.7",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/crelt/-/crelt-1.0.7.tgz",
+    "integrity": "sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "escodegen",
+    "version": "2.1.0",
+    "license": "BSD-2-Clause",
+    "source": "https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz",
+    "integrity": "sha512-2NlIDTwUWJN0mRPQOdtQBzbUHvdGY2P1VXSyU83Q3xKxM7WHX2Ql8dKq782Q9TgQUNOLEzEYu9bzLNj1q88I5w==",
+    "license_files": [
+      "LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "estraverse",
+    "version": "5.3.0",
+    "license": "BSD-2-Clause",
+    "source": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
+    "integrity": "sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==",
+    "license_files": [
+      "LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/estree-walker/-/estree-walker-3.0.3.tgz",
+    "integrity": "sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "esutils",
+    "version": "2.0.3",
+    "license": "BSD-2-Clause",
+    "source": "https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz",
+    "integrity": "sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==",
+    "license_files": [
+      "LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "fraction.js",
+    "version": "5.3.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz",
+    "integrity": "sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "nanostores",
+    "version": "0.11.4",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/nanostores/-/nanostores-0.11.4.tgz",
+    "integrity": "sha512-k1oiVNN4hDK8NcNERSZLQiMfRzEGtfnvZvdBvey3SQbgn8Dcrk0h1I6vpxApjb10PFUflZrgJ2WEZyJQ+5v7YQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "source-map",
+    "version": "0.6.1",
+    "license": "BSD-3-Clause",
+    "source": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz",
+    "integrity": "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "style-mod",
+    "version": "4.1.5",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/style-mod/-/style-mod-4.1.5.tgz",
+    "integrity": "sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "superdough",
+    "version": "1.3.0",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/superdough/-/superdough-1.3.0.tgz",
+    "integrity": "sha512-LhmsrErcv9EMFNb79+3tvn6h7WgzKp4yRe1XtT2+eRY9oEpV4Jz0nb9Dxil3OLaNhQ6V2FuwPWBLQJb2aVtwuQ==",
+    "license_files": [
+      "LICENSE"
+    ],
+    "source_exclusions": [
+      "dist/"
+    ],
+    "build": "Rebuilt from included source by frontend/build.mjs; KabelSalat UGEN imports replaced by an empty module."
+  },
+  {
+    "name": "supradough",
+    "version": "1.2.4",
+    "license": "AGPL-3.0-or-later",
+    "source": "https://registry.npmjs.org/supradough/-/supradough-1.2.4.tgz",
+    "integrity": "sha512-/v3cL9fq05QCQVwbttLHNZcjyyFFz5wdKvg3j6V6moRXpDlQG89l8dQtUIpQvHsxYI5sXNod9rh5bf+Y4NMGeA==",
+    "license_files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "w3c-keyname",
+    "version": "2.2.8",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz",
+    "integrity": "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==",
+    "license_files": [
+      "LICENSE"
+    ]
+  }
+]

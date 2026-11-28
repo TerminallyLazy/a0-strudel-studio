@@ -1,0 +1,23 @@
+Bundled dependencies
+
+The exact source and license files for every package included by the frontend
+build are in vendor/bundled-dependency-sources.tar.gz. No user data is included.
+THIRD_PARTY_INVENTORY.json records versions, original package URLs, integrity
+hashes and included license paths. frontend/package-lock.json pins the build.
+The generated runtime preserves legal comments from dependencies.
+
+SuperDough is rebuilt from its original source with the optional KabelSalat UGEN
+module excluded. Its unused prebuilt dist is omitted from the source archive.
+The core REPL's KabelSalat adapter is replaced by a clear unsupported-feature
+error. No @kabelsalat package or NoiseCraft-derived worklet is distributed.
+See docs/dependency-scope.md for the upstream notice and build decisions.
+
+Strudel / SuperDough: AGPL-3.0-or-later, copyright their contributors.
+CodeMirror / Lezer: MIT, copyright their respective authors and contributors.
+Other licenses are retained in the source archive and inventory.
+
+Toaster Strudel skill adaptations: GPL-3.0-only. See skills/ATTRIBUTION.md,
+skills/strudel-studio/references/coverage.md and licenses/toaster-strudel-GPL-3.0.txt.
+Studio-specific guidance and original synthesized drum samples: AGPL-3.0-or-later.
+
+Dependency source archive SHA-256: f37076bd109eb627908461feafdf1e895ee8f4b027d9e12ae14f8df5d113ee75

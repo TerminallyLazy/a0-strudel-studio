@@ -1,0 +1,3 @@
+<div x-data class="right-canvas-surface-panel studio-canvas-surface" data-surface-id="strudel_studio" :class="{'is-active':$store.rightCanvas?.isSurfaceVisible('strudel_studio'),'is-mounted':$store.rightCanvas?.isSurfaceRendered('strudel_studio')}" :aria-hidden="(!$store.rightCanvas?.isSurfaceVisible('strudel_studio')).toString()">
+  <x-component path="/plugins/strudel_studio/webui/panel.html?v=2"></x-component>
+</div>

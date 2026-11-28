@@ -1,0 +1,7 @@
+name: strudel_studio
+title: Strudel Studio
+description: Compose, perform, and record live-coded music with Agent Zero in the same editor.
+version: 0.1.0
+settings_sections: []
+per_project_config: true
+per_agent_config: false
