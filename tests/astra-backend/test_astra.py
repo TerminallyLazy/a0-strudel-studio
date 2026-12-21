@@ -70,6 +70,14 @@ def setUpModule():
                    log_user_message=lambda c, *args: c.messages.append(args))
     config = module('plugins._model_config.helpers.model_config', get_chat_model_config=lambda a: a.cfg)
     module('models', apply_rate_limiter=noop, get_api_key_raw=lambda _: 'None')
+    module('helpers.runtime', get_web_ui_port=lambda: 5000)
+    module('helpers.providers', get_provider_config=lambda *args: {'kwargs': {
+        'a0_api_mode': 'responses', 'api_base': 'http://127.0.0.1/oauth/codex/v1'}})
+    for name in ('plugins._oauth', 'plugins._oauth.helpers', 'plugins._oauth.helpers.providers'):
+        module(name, __path__=[])
+    module('plugins._oauth.helpers.config', DEFAULT_CODEX_BASE_URL='https://chatgpt.com/backend-api/codex',
+           codex_config=lambda: dict(enabled=True, upstream_base_url='https://chatgpt.com/backend-api/codex',
+                                    proxy_base_path='/oauth/codex'))
     agent_api = module('agent', AgentContext=NS(), UserMessage=NS)
     httpx = module('httpx')
     if os.environ.get('A0_ROOT'):
@@ -244,6 +252,91 @@ class TestAstra(unittest.IsolatedAsyncioTestCase):
             self.assertIn('ffprobe', (await self.api('tick'))['astra']['error'])
             self.assertFalse((await self.submit())['ok'])
         self.assertFalse(self.ctx.messages)
+
+    def use_codex(self):
+        self.cfg.clear()
+        self.cfg.update(provider='codex_oauth', name=astra.MODEL)
+        self.oauth = NS(is_connected=lambda: True, api_key=lambda: 'local-only')
+        sys.modules['plugins._oauth.helpers.providers'].get_provider = lambda _: self.oauth
+        self.model.a0_model_conf.provider = 'codex_oauth'
+        self.model.kwargs.update(api_key='local-only', api_base=astra.CODEX_DEFAULT,
+                                 extra_body={'client_metadata': {'thread_id': 'a0-thread', 'session_id': 'a0-chat'},
+                                             'store': True, 'previous_response_id': 'never'})
+        self.clips = {'music': dict(audio=True, video=False, started_at_ms=1700000000000, duration_ms=1000,
+                                    pcm_base64=base64.b64encode(bytes(192000)).decode(), frames_base64=[])}
+        self.ticket['provider'] = 'codex_oauth'
+
+    async def test_codex_uses_only_connected_account(self):
+        await self.connect()
+        self.use_codex()
+        with patch('models.get_api_key_raw', side_effect=AssertionError), patch('shutil.which', return_value=None):
+            info = (await self.api('tick'))['astra']
+            self.assertTrue(info['enabled'] and info['video'] and info['audio'])
+            self.assertEqual(info['provider'], 'codex_oauth')
+            self.assertTrue((await self.turn('music')).function_calls)
+        self.assertEqual(self.server.options['base_url'], 'http://127.0.0.1:5000/oauth/codex/v1')
+        self.assertFalse(self.server.options['trust_env'] or self.server.options['follow_redirects'])
+        self.assertEqual([p for p, _ in self.server.calls], ['/responses'])
+        req = self.server.calls[0][1]['json']
+        self.assertEqual(req['client_metadata'], {'session_id': 'a0-chat', 'thread_id': 'a0-thread'})
+        self.assertFalse(req['store'])
+        self.assertNotIn('previous_response_id', req)
+        audio = req['input'][-1]['content'][0]
+        self.assertTrue(audio['audio_url'].startswith('data:audio/wav;base64,UklGR'))
+        self.assertNotIn('local-only', str(req))
+        self.assertNotIn('audio_url', str(self.ctx.messages))
+        self.server.fail = '/responses'
+        with self.assertRaisesRegex(service.StudioError, 'Codex/ChatGPT'):
+            await self.turn('music')
+        self.assertEqual(len(self.server.calls), 2)
+
+    async def test_codex_video_uses_timestamped_frames_without_files(self):
+        await self.connect()
+        self.use_codex()
+        for audio in (False, True):
+            clip = media.Clip(b'sound' if audio else b'', audio, True, 1700000000000, 1000, (b'first', b'last'))
+            with patch.object(media, 'validate_codex', return_value=clip):
+                await self.turn('music')
+            self.assertEqual(len(self.server.calls), 1)
+            path, params = self.server.calls.pop()
+            req = params['json']
+            self.assertEqual(path, '/responses')
+            self.assertEqual([t['type'] for t in req['tools']], ['function'])
+            parts = req['input'][-1]['content']
+            self.assertEqual(len([p for p in parts if p['type'] == 'input_audio']), int(audio))
+            self.assertEqual([p['text'] for p in parts if p['type'] == 'input_text'][:-1],
+                             ['Frame at 0.0 s:', 'Frame at 0.5 s:'])
+            self.assertEqual([p['image_url'] for p in parts if p['type'] == 'input_image'],
+                             ['data:image/jpeg;base64,' + base64.b64encode(b).decode() for b in clip.frames])
+
+    async def test_codex_rejects_route_changes_and_untrusted_media(self):
+        await self.connect()
+        self.use_codex()
+        with patch.object(self.oauth, 'is_connected', return_value=False):
+            self.assertIn('Connect', (await self.api('tick'))['astra']['error'])
+            self.assertFalse((await self.submit())['ok'])
+        self.cfg['kwargs'] = {'a0_api_mode': 'chat'}
+        self.assertFalse((await self.submit())['ok'])
+        self.cfg['kwargs'] = {}
+        for base in (astra.BASE, 'http://127.0.0.1:9999/oauth/codex/v1', astra.CODEX_DEFAULT+'?redirect=1'):
+            self.cfg['api_base'] = base
+            self.assertFalse((await self.submit())['ok'])
+        self.cfg.pop('api_base')
+        for override in (dict(frames_base64=['unexpected']), dict(pcm_base64='!'), dict(duration_ms=8000),
+                         dict(pcm_base64='YQ=='), dict(audio=False), dict(video=True), dict(data_base64='file-id')):
+            self.assertFalse((await self.submit(media={**self.clips['music'], **override}))['ok'])
+        self.assertFalse(self.ctx.messages)
+        for override in (dict(api_key='direct-key'), dict(api_base=astra.BASE), dict(api_base=''),
+                         dict(base_url='https://other.invalid')):
+            with patch.dict(self.model.kwargs, override):
+                with self.assertRaises(service.StudioError):
+                    await self.turn('music')
+        self.assertTrue((await self.submit())['ok'])
+        self.cfg.update(provider='openai', kwargs={'a0_api_mode':'responses'}, api_key='fixture')
+        data = await self.hook()
+        with self.assertRaisesRegex(service.StudioError, 'provider changed'):
+            await data.pop('model').unified_turn(messages=[], **data)
+        self.assertFalse(self.server.calls)
 
     async def test_session_guards_and_busy(self):
         await self.connect()

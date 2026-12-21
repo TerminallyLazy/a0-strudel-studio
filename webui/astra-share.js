@@ -1,4 +1,5 @@
 import { fetchApi } from '/js/api.js';
+import { codexMedia } from './astra-codex.js';
 import { captureStudioClip } from './astra-capture.js';
 
 const formats = [
@@ -18,14 +19,13 @@ function encode(blob) {
 
 // This is a single consented media turn. Never put bytes in the normal message
 // queue, the recurring draft/tick payload, a download, or persistent storage.
-async function submit(endpoint, take, question, data_base64) {
-  const {blob, started, durationMs, format, controller} = take;
-  const media = {mime_type:blob.type, audio:format.audio, video:format.video,
-    started_at_ms:started, duration_ms:durationMs, data_base64};
+async function submit(endpoint, take, question, payload) {
+  const {started,durationMs,format,controller,provider} = take;
+  const media = {audio:format.audio, video:format.video, started_at_ms:started, duration_ms:durationMs, ...payload};
   const response = await fetchApi(endpoint, {
     method:'POST', credentials:'same-origin', signal:controller.signal,
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({action:'astra_ask',...take.owner,question,media}),
+    body:JSON.stringify({action:'astra_ask',...take.owner,provider,question,media}),
   });
   const result = await response?.json().catch(() => null);
   if (!response?.ok || result?.ok !== true) throw Error(result?.error || 'Astra did not confirm delivery. Check the chat before retrying.');
@@ -37,7 +37,7 @@ export function createAstraShare({ endpoint, owner, sameOwner, getPort, getPrevi
   const current = (studio,take) => take === active && sameOwner(take.owner) &&
     studio.connected && studio.loaded && globalThis.getContext?.() === studio.context;
   return {
-    phase:'hidden', choices:[], mode:'audio', seconds:0, remaining:0, preview:'', error:'', reason:'', id:0,
+    phase:'hidden', provider:'', choices:[], mode:'audio', seconds:0, remaining:0, preview:'', error:'', reason:'', id:0,
     get recording() { return this.phase === 'recording'; },
     get blocksSend() { return this.recording || (this.phase === 'setup' && !!this.format); },
     get attached() { return this.phase === 'ready' || this.phase === 'sending'; },
@@ -48,10 +48,11 @@ export function createAstraShare({ endpoint, owner, sameOwner, getPort, getPrevi
       return this.phase === 'setup' ? 'Close' : 'Astra clip';
     },
     update(cap) {
-      const next = cap?.model === 'gpt-6.3-astra' ? JSON.stringify([cap.enabled,cap.audio,cap.video,cap.max_bytes,cap.max_duration_ms,cap.error]) : '';
+      const next = cap?.model === 'gpt-6.3-astra' ? JSON.stringify([cap.provider,cap.enabled,cap.audio,cap.video,cap.max_bytes,cap.max_duration_ms,cap.error]) : '';
       if (profile === next) return;
       this.discard();
       profile = next;
+      this.provider = cap?.provider;
       this.phase = next ? 'idle' : 'hidden';
       this.choices = [];
       if (!next) return;
@@ -90,7 +91,7 @@ export function createAstraShare({ endpoint, owner, sameOwner, getPort, getPrevi
       if (this.format.audio && !(studio.unlocked && studio.playing)) {
         this.error = 'Enable audio and press Play first.'; return;
       }
-      const take = {owner:owner(),format:this.format,controller:new AbortController()};
+      const take = {owner:owner(),provider:this.provider,format:this.format,controller:new AbortController()};
       active = take;
       if (!current(studio,take)) { this.discard(); return; }
       this.id++;
@@ -107,7 +108,7 @@ export function createAstraShare({ endpoint, owner, sameOwner, getPort, getPrevi
           throw Error('The clip is empty or exceeds the recording limits. Retry or use audio only.');
         }
         take.blob = clip.blob; take.started = clip.started; take.durationMs = clip.durationMs;
-        this.preview = URL.createObjectURL(clip.blob);
+        this.preview = take.preview = URL.createObjectURL(clip.blob);
         this.phase = 'ready';
       } catch (e) {
         if (active !== take) return;
@@ -123,7 +124,8 @@ export function createAstraShare({ endpoint, owner, sameOwner, getPort, getPrevi
       this.phase = 'sending';
       this.error = '';
       try {
-        const encoded = await encode(take.blob);
+        const encoded = take.provider === 'codex_oauth' ? await codexMedia(take,encode) :
+          {mime_type:take.blob.type,data_base64:await encode(take.blob)};
         if (!current(studio,take)) { if (active === take) this.discard(); return false; }
         await submit(endpoint,take,question,encoded);
         if (active !== take) return false;

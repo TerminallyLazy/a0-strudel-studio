@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import base64
 import binascii
+import io
 import json
 import math
 import shutil
 import subprocess
 import threading
+import wave
 from dataclasses import dataclass
 
 from .service import StudioError
@@ -24,29 +26,83 @@ class Clip:
     video: bool
     started_at_ms: int
     duration_ms: int
+    frames: tuple[bytes, ...] = ()
 
 
-def validate(media) -> Clip:
-    fields = {'mime_type', 'audio', 'video', 'started_at_ms', 'duration_ms', 'data_base64'}
+def _metadata(media, payload_fields):
+    fields = {'audio', 'video', 'started_at_ms', 'duration_ms'} | payload_fields
     if not isinstance(media, dict) or set(media) != fields:
         raise StudioError('Send one recorded Studio clip.')
     audio, video = media['audio'], media['video']
-    if (type(audio) is not bool or type(video) is not bool or not (audio or video)
-            or media['mime_type'] != ('video/mp4' if video else 'audio/webm')):
-        raise StudioError('Use WebM audio or MP4 video with an optional soundtrack.')
+    if type(audio) is not bool or type(video) is not bool or not (audio or video):
+        raise StudioError('Select music, video or both.')
     start, duration = media['started_at_ms'], media['duration_ms']
     if (type(start) is not int or not 0 < start <= 2**53 - 1
             or type(duration) is not int or not 0 < duration <= MAX_DURATION_MS):
         raise StudioError('Invalid recording time. Record at most 10 seconds.')
-    text = media['data_base64']
-    if not isinstance(text, str) or not text or len(text) > 4 * ((MAX_BYTES + 2) // 3):
+    return audio, video, start, duration
+
+
+def _decode(text, limit):
+    if not isinstance(text, str) or not text or len(text) > 4 * ((limit + 2) // 3):
         raise StudioError('Record a nonempty clip up to 4 MiB.')
     try:
         data = base64.b64decode(text, validate=True)
     except (binascii.Error, ValueError):
         raise StudioError('Invalid clip encoding. Record again.') from None
-    if not data or len(data) > MAX_BYTES:
+    if not data or len(data) > limit:
         raise StudioError('Record a nonempty clip up to 4 MiB.')
+    return data
+
+
+def validate_codex(media) -> Clip:
+    """The Codex proxy accepts inline sound and images, not Files uploads."""
+    audio, video, start, duration = _metadata(media, {'pcm_base64', 'frames_base64'})
+    frames = media['frames_base64']
+    count = max(1, (duration + 250) // 500) if video else 0
+    if not isinstance(frames, list) or len(frames) != count or (not audio and media['pcm_base64'] != ''):
+        raise StudioError('The clip does not match its selected tracks. Record again.')
+    # Fixed stereo signed 16-bit PCM at 48 kHz. Build the WAV ourselves so the
+    # declared duration, channels and file contents cannot disagree.
+    sound = b''
+    if audio:
+        pcm = _decode(media['pcm_base64'], MAX_DURATION_MS * 192)
+        if len(pcm) % 4 or len(pcm) < 2400 or abs(len(pcm) / 192 - duration) > 500:
+            raise StudioError('Invalid Studio soundtrack duration. Record again.')
+        buf = io.BytesIO()
+        with wave.open(buf, 'wb') as stream:
+            stream.setparams((2, 2, 48000, 0, 'NONE', 'not compressed'))
+            stream.writeframes(pcm)
+        sound = buf.getvalue()
+    remaining = MAX_BYTES - len(sound)
+    pictures = []
+    if frames:
+        try:
+            from PIL import Image
+        except ImportError:
+            raise StudioError('Agent Zero needs Pillow for Studio frames.') from None
+    for frame in frames:
+        data = _decode(frame, remaining)
+        try:
+            with Image.open(io.BytesIO(data), formats=['JPEG']) as image:
+                if image.size != (768, 432) or image.mode != 'RGB':
+                    raise ValueError
+                clean = io.BytesIO()
+                image.save(clean, 'JPEG', quality=90)
+        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+            raise StudioError('Invalid Studio frame. Record again.') from None
+        remaining -= max(len(data), clean.tell())
+        if remaining < 0:
+            raise StudioError('Record a clip up to 4 MiB.')
+        pictures.append(clean.getvalue())
+    return Clip(sound, audio, video, start, duration, tuple(pictures))
+
+
+def validate(media) -> Clip:
+    audio, video, start, duration = _metadata(media, {'mime_type', 'data_base64'})
+    if media['mime_type'] != ('video/mp4' if video else 'audio/webm'):
+        raise StudioError('Use WebM audio or MP4 video with an optional soundtrack.')
+    data = _decode(media['data_base64'], MAX_BYTES)
     if video:
         valid_header = data[4:8] == b'ftyp'
     else:
