@@ -49,3 +49,14 @@
 .studio-assist-description{margin:0;padding:9px 12px;font-size:12px;line-height:1.5;color:var(--studio-muted);border-bottom:1px solid var(--studio-line);flex-shrink:0}.studio-assist:has(input:disabled){color:var(--studio-muted)}
 
 .studio-queue{margin:0 12px 8px;padding:8px 10px;border:1px solid var(--studio-line);border-radius:6px;flex-shrink:0;font-size:12px}.studio-queue-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.studio-queue button{border:0;background:none;color:var(--studio-accent);padding:3px}.studio-queue-items{max-height:72px;overflow:auto}.studio-queue-items>div{display:flex;align-items:center;gap:8px}.studio-queue-items span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--studio-muted)}
+
+.studio-clip{grid-column:1/-1;min-width:0;border-top:1px solid var(--studio-line);padding:6px 0;font-size:12px;line-height:1.45;color:var(--studio-muted)}
+.studio-clip p{margin:4px 0 0;overflow-wrap:anywhere}.studio-clip-controls{display:flex;align-items:center;gap:6px}
+.studio-clip-controls select{flex:1;min-width:0;background:var(--studio-panel);color:var(--studio-text);border:1px solid var(--studio-line);border-radius:6px;padding:6px 3px}
+.strudel-studio .studio-clip-record{min-height:32px;padding:5px 8px;color:var(--studio-text)}
+.strudel-studio .studio-clip-toggle{grid-column:1;justify-self:start;background:none;border:0;color:var(--studio-accent);padding:4px 0;font-size:13px}
+.studio-clip-toggle:hover{text-decoration:underline}.studio-clip video,.studio-clip audio{display:block;width:100%;margin-top:6px;max-height:124px}.studio-clip audio{height:36px}
+.studio-clip-active,.studio-clip-error{color:#f1a4a9}.studio-clip-active{font-weight:600;font-variant-numeric:tabular-nums}
+.strudel-studio[data-theme=light] :is(.studio-clip-active,.studio-clip-error){color:#8e2734}
+.studio-chat:has(.studio-clip){overflow-y:auto}.studio-chat:has(.studio-clip) .studio-conversation{padding-block:4px}
+@container studio (max-width:700px){.studio-body.has-chat .studio-chat:has(.studio-clip :is(select,video)){height:clamp(324px,51%,420px)}.studio-chat:has(.studio-clip) .studio-assist-description{display:none}.studio-clip video{max-height:74px}.studio-clip{padding:4px 0}}

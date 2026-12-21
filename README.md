@@ -4,11 +4,15 @@ Compose, perform, and record Strudel with Agent Zero in the same editor. The plu
 
 ## Install
 
-Install the ZIP from [Releases](https://github.com/TerminallyLazy/a0-strudel-studio/releases) through Agent Zero’s Plugin Hub, or install from this repository URL, enable the plugin, then open **Strudel Studio** from the surface rail. No terminal setup, extra service, global dependency install, or manual Execute step is required. The browser bundle and starter drums are included. Click **Enable audio** inside the editor once, then Play. Browsers require this real user gesture; Agent Zero cannot grant it.
+Install the ZIP from [Releases](https://github.com/TerminallyLazy/a0-strudel-studio/releases) through Agent Zero’s Plugin Hub, or install from this repository URL, enable the plugin, then open **Strudel Studio** from the surface rail. The standard editor requires no terminal setup, extra service, global dependency install, or manual Execute step. The browser bundle and starter drums are included. Click **Enable audio** inside the editor once, then Play. Browsers require this real user gesture; Agent Zero cannot grant it.
 
 Tested target: the Agent Zero v3 launcher image whose source is **pre-v3.3**, commit **8784d22052b930b7187cef0d6b29e54fd4cbc9bb**. This is not a claim of v2 or every v3 release compatibility. The runtime reports the non-PEP-440 tag `pre-v3.3`, which the Hub’s current version comparator cannot parse, so `a0_version` is deliberately omitted. Re-test against a stable release before broadening the support statement.
 
 ![Strudel Studio with the shared editor and Agent Zero conversation](docs/studio-wide.png)
+
+## Optional Astra clips
+
+With the current chat set to direct OpenAI `gpt-6.3-astra` in Responses mode, open **Astra clip** in the Agent Zero pane. Choose **Music** for audio only. Both video modes show **visible editor lines and the live visualizer**, not a screen capture. Code, comments and URLs in those lines may be sensitive. Review the preview and discard private material. Only **Send clip** shares the recording with OpenAI. Requires an OpenAI API key and FFmpeg’s `ffprobe` on the Agent Zero server, plus compatible browser codecs. Video uses a temporary OpenAI Files upload. Normal Send shares no clip. See [setup, privacy, formats and limits](docs/astra-av.md).
 
 ## Work together
 

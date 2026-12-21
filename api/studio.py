@@ -4,7 +4,7 @@ import asyncio
 from itertools import islice
 from agent import AgentContext
 from helpers.api import ApiHandler, Request, Response
-from usr.plugins.strudel_studio.helpers import service
+from usr.plugins.strudel_studio.helpers import astra, service
 
 
 class Studio(ApiHandler):
@@ -20,13 +20,16 @@ class Studio(ApiHandler):
                 raise service.StudioError('Select a chat before opening the studio.')
             context_id, scope = service.identity(context)
             action = input.get('action')
+            if action == 'astra_ask':
+                return await astra.ask(context, scope, input)
             if action == 'command':
                 with service.LOCK:
                     service.authorize(context_id, scope, input.get('token'))
                 return await service.run_command(context_id, scope, input.get('command'), input)
             with service.LOCK:
                 if action == 'connect':
-                    return service.connect(context_id, scope, input.get('client'), input.get('piece'), input.get('takeover') is True)
+                    result = service.connect(context_id, scope, input.get('client'), input.get('piece'), input.get('takeover') is True)
+                    return astra.describe(context, result)
                 if action == 'tick':
                     result = service.tick(context_id, scope, input.get('token'), input.get('state'), input.get('receipts'))
                     document=service.read(context_id,scope)
@@ -35,7 +38,7 @@ class Studio(ApiHandler):
                         recent = islice((entry for entry in reversed(context.log.logs) if entry.type in ('user', 'response', 'error')), 40)
                         result['logs'] = [item.output() for item in recent][::-1]
                         result['progress'] = context.log.progress
-                    return result
+                    return astra.describe(context, result)
                 session = service.authorize(context_id, scope, input.get('token'))
                 if action == 'activate':
                     return service.activate(session, input.get('piece'), input.get('command_id'))

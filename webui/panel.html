@@ -1,7 +1,7 @@
 <html>
 <head>
-  <script type="module" src="/plugins/strudel_studio/webui/studio-store.js?v=2"></script>
-  <link rel="stylesheet" href="/plugins/strudel_studio/webui/studio.css?v=2">
+  <script type="module" src="/plugins/strudel_studio/webui/studio-store.js?v=3"></script>
+  <link rel="stylesheet" href="/plugins/strudel_studio/webui/studio.css?v=3">
 </head>
 <body>
 <div x-data class="studio-root">
@@ -93,7 +93,45 @@
         <div class="studio-queue-heading"><span x-text="s.queuedMessages.length+' queued'"></span><button @click="s.sendQueued()">Send now</button></div>
         <div class="studio-queue-items"><template x-for="item in s.queuedMessages" :key="item.id"><div><span x-text="item.text"></span><button @click="s.removeQueued(item.id)" aria-label="Remove queued message"><x-icon name="close"></x-icon></button></div></template></div>
       </div>
-      <form class="studio-composer" @submit.prevent="s.ask()"><div class="studio-scope"><x-icon name="code"></x-icon><span x-text="s.selected?'Selected code':'Current piece'"></span></div><label class="studio-sr" for="strudel-question">Message Agent Zero</label><textarea id="strudel-question" class="studio-question" x-model="s.question" placeholder="What should we change?" rows="3" @keydown.enter="if(!$event.shiftKey){$event.preventDefault();s.ask()}"></textarea><button class="surface-button studio-send" type="submit" :disabled="s.busy || !s.question.trim() || !s.loaded"><span x-text="s.sendLabel">Send</span><x-icon name="arrow_upward"></x-icon></button></form>
+      <form class="studio-composer" @submit.prevent="s.ask()" @pagehide.window="s.astra.update(null)" @visibilitychange.document="if(document.hidden) s.astra.cancelRecording()" x-effect="if(!s.showChat) s.astra.cancelRecording()">
+        <div class="studio-scope"><x-icon name="code"></x-icon><span x-text="s.selected?'Selected code':'Current piece'"></span></div>
+        <label class="studio-sr" for="strudel-question">Message Agent Zero</label>
+        <textarea id="strudel-question" class="studio-question" x-model="s.question" placeholder="What should we change?" rows="3" @keydown.enter="if(!$event.shiftKey && !s.astra.attached){$event.preventDefault();s.ask()}"></textarea>
+        <template x-if="s.astra.phase!=='hidden' && s.astra.phase!=='idle'">
+          <div class="studio-clip" aria-label="Astra clip" role="group">
+            <template x-if="s.astra.phase==='setup' && s.astra.format">
+              <div>
+                <div class="studio-clip-controls">
+                  <select aria-label="Clip contents" x-model="s.astra.mode">
+                    <template x-for="mode in s.astra.choices" :key="mode.id"><option :value="mode.id" x-text="mode.label"></option></template>
+                  </select>
+                  <button type="button" class="surface-button studio-clip-record" aria-describedby="studio-clip-source studio-clip-consent" @click="s.astra.record(s,$event)" :disabled="s.busy || !s.loaded || !s.connected" x-text="'Record '+s.astra.seconds+' s'"></button>
+                </div>
+                <p id="studio-clip-source" x-text="s.astra.format?.video ? 'Video shows visible editor lines and the live visualizer. Code, comments and URLs may be sensitive. No screen, mic or camera capture.' : 'Studio output only. No microphone.'"></p>
+                <p id="studio-clip-consent">Only Send clip shares this recording with Astra.</p>
+              </div>
+            </template>
+            <p x-show="s.astra.phase==='setup' && s.astra.reason" x-text="s.astra.reason"></p>
+            <p class="studio-clip-active" role="status" x-show="s.astra.recording" x-text="'Recording '+s.astra.format?.label+' · '+s.astra.remaining+' s'"></p>
+            <template x-if="s.astra.attached">
+              <div>
+                <p role="status" x-text="s.astra.format.label+' attached · '+s.astra.seconds+' s'"></p>
+                <template x-if="s.astra.format.video">
+                  <div>
+                    <video controls playsinline :src="s.astra.preview" aria-label="Preview Studio clip" aria-describedby="studio-clip-warning"></video>
+                    <p id="studio-clip-warning">Review visible editor lines for sensitive code, comments and URLs before choosing Send clip.</p>
+                  </div>
+                </template>
+                <template x-if="!s.astra.format.video"><audio controls :src="s.astra.preview" aria-label="Preview Studio music"></audio></template>
+                <p x-show="s.sendLabel==='Queue'">Wait for Agent Zero, or remove the clip to queue text.</p>
+              </div>
+            </template>
+            <p class="studio-clip-error" role="alert" x-show="s.astra.error" x-text="s.astra.error"></p>
+          </div>
+        </template>
+        <template x-if="s.astra.phase!=='hidden'"><button type="button" class="studio-clip-toggle" @click="s.astra.toggle()" :disabled="s.busy" x-text="s.astra.button"></button></template>
+        <button class="surface-button studio-send" :type="s.astra.attached?'button':'submit'" @click="if(s.astra.attached) s.ask($event)" :disabled="s.busy || !s.question.trim() || !s.loaded || s.astra.blocksSend || (s.astra.attached && s.sendLabel==='Queue')"><span x-text="s.astra.attached?'Send clip':s.sendLabel">Send</span><x-icon name="arrow_upward"></x-icon></button>
+      </form>
     </aside>
   </div>
 </section>
