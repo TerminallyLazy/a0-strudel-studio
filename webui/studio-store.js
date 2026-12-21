@@ -2,7 +2,8 @@ import { createStore } from '/js/AlpineStore.js';
 import { callJsonApi } from '/js/api.js';
 import { getNamespacedClient } from '/js/websocket.js';
 import { toastFrontendError, toastFrontendSuccess, toastFrontendInfo } from '/components/notifications/notification-store.js';
-import { createStudioFrame } from './frame.js?v=2';
+import { createStudioFrame } from './frame.js?v=3';
+import { createAstraShare } from './astra-share.js';
 import { renderSafeMarkdown } from '/js/safe-markdown.js';
 import { store as messageQueue } from '/components/chat/message-queue/message-queue-store.js';
 import { store as chats } from '/components/sidebar/chats/chats-store.js';
@@ -51,6 +52,7 @@ function receive(message) {
     for (const k of ['code', 'revision', 'evaluatedRevision', 'selection', 'playing', 'unlocked', 'sounds', 'voices', 'recording', 'recordingInfo', 'draftTempo', 'cps', 'capabilities', 'queuedScene']) {
       if (k in message) store[k] = message[k];
     }
+    if (!store.playing && store.astra.format?.audio) store.astra.cancelRecording();
     store.diagnostic = message.error || '';
     if(message.masterGain!=null)store.volume=message.masterGain;
     if(message.visualMode)store.visualMode=message.visualMode;
@@ -84,6 +86,7 @@ async function applyQueued(commands) {
       if (!Number.isFinite(cmd.expires_at) || Date.now() / 1000 > cmd.expires_at) throw Error('Studio command expired; read the current state before retrying.');
       let result, playbackError='';
       if(cmd.action==='open') {
+        store.astra.discard();
         await request('stop');
         const opened=await api('activate',{piece:cmd.target,command_id:cmd.id});
         store.session=opened.session;store.pieces=opened.pieces;
@@ -142,10 +145,11 @@ export async function sync() {
     do {
       syncAgain = false;
       const sentReceipts = receipts.splice(0);
-      const snapshot = statePayload();
+      const snapshot = statePayload(), target = owner();
       try {
         const response = await api('tick', { state: snapshot, receipts: sentReceipts, chat: store.showChat });
         store.connected = !!runtime && store.loaded;
+        if (sameOwner(target)) store.astra.update(store.connected && globalThis.getContext?.() === target.context ? response.astra : null);
         if (snapshot.code === store.code) { dirty = false; store.saveState = 'Draft saved'; }
         if (response.logs) {
           const list = panel?.querySelector('.studio-conversation');
@@ -168,6 +172,7 @@ export async function sync() {
         await applyQueued(response.commands);
         if (receipts.length) syncAgain = true;
       } catch(e) {
+        if (sameOwner(target)) store.astra.update(null);
         receipts.unshift(...sentReceipts); store.connected = false; store.saveState = 'Draft on this device';
         if (/disabled|no longer controls|controller|STUDIO_UNAVAILABLE/.test(errorText(e))) { await request('stop').catch(()=>{}); store.loaded = false; notify(e); }
         else if (!store.connectionError) { store.connectionError = errorText(e); notify(e); }
@@ -187,6 +192,8 @@ export const store = createStore('strudelStudio', {
   showLibrary: false, libraryTab: 'pieces', showChat: true, query: '', question: '', liveAssist: false,
   draftTempo:{editable:true,cpm:28}, bpm: 112, beatsPerCycle: 4, volume: .7, cycle: 0, peak: 0, recording: false, recordingCycles: 8, recordingInfo: null, hasRecording:false,
   sceneName: '', busy: false,
+  astra: createAstraShare({endpoint:PLUGIN,owner,sameOwner,getPort:()=>runtime?.clipPort,
+    getPreview:()=>panel?.querySelector('.studio-clip :is(video,audio)')}),
   get queuedMessages() { return globalThis.getContext?.()===this.context ? messageQueue.allItems : []; },
   get sendLabel() { return globalThis.getContext?.()===this.context && (chats.selectedContext?.running || messageQueue.hasQueue) ? 'Queue' : 'Send'; },
   get selected() { return this.selection && this.selection.to > this.selection.from; },
@@ -222,8 +229,10 @@ export const store = createStore('strudelStudio', {
     if(generation!==lifecycle||!element.isConnected)return;
     await startFrame(element.querySelector('.studio-frame-host'));
     await this.installDocument(opened.document);
+    if (generation === lifecycle && globalThis.getContext?.() === context) this.astra.update(opened.astra);
     if(!this.reference.length)void this.loadReference();
     if(!canvasWatcher)canvasWatcher=setInterval(()=>{
+      if (globalThis.getContext?.() !== this.context) this.astra.update(null);
       const canvas=globalThis.Alpine?.store('rightCanvas');
       if(this.loaded&&canvas&&!canvas.isOpen&&!canvas.isDetached&&!canvas._modalOpening)void this.cleanup(null,true);
     },500);
@@ -233,6 +242,7 @@ export const store = createStore('strudelStudio', {
     timer = setInterval(() => { void sync(); }, 1200);
   },
   async installDocument(doc) {
+    this.astra.update(null);
     this.loaded = false;
     lastRecording=null;this.hasRecording=false;
     this.piece = doc.id; this.title = doc.title; this.code = doc.code; this.revision = doc.revision;
@@ -250,8 +260,9 @@ export const store = createStore('strudelStudio', {
     catch(e) { notify(e); return null; }
   },
   async play() { await this.action('evaluate'); },
-  async stop() { await this.action('stop'); },
+  async stop() { this.astra.cancelRecording(); await this.action('stop'); },
   async panic(fromAgent=false) {
+    this.astra.update(null);
     try {
     this.liveAssist=false;await api('live_assist',{enabled:false}).catch(()=>{});
     runtime?.close(); runtime = null; clearInterval(timer);
@@ -274,6 +285,7 @@ export const store = createStore('strudelStudio', {
     catch(e) { notify(e); }
   },
   async openPiece(id) {
+    this.astra.discard();
     try {
       await sync(); await request('stop');
       const r = await api('activate', { piece: id });
@@ -314,12 +326,19 @@ export const store = createStore('strudelStudio', {
   toggleLibrary() { this.showLibrary=!this.showLibrary;if(this.showLibrary&&panel?.clientWidth<1050)this.showChat=false; },
   toggleChat() { this.showChat=!this.showChat;if(this.showChat&&panel?.clientWidth<1050)this.showLibrary=false; },
   askSelection() { this.showChat=true;if(panel?.clientWidth<1050)this.showLibrary=false; queueMicrotask(()=>panel?.querySelector('.studio-question')?.focus()); },
-  async ask() {
-    if (!this.question.trim() || this.busy) return;
+  async ask(event) {
+    // A clip needs a deliberate Send clip activation, not a textarea Enter or a synthetic submit.
+    if (this.astra.attached && !event?.isTrusted) return;
+    if (!this.question.trim() || this.busy || this.astra.blocksSend) return;
+    const attachment = this.astra.attached ? this.astra.id : null, question = this.question.trim();
     this.busy = true;
     try {
       if (globalThis.getContext?.() !== this.context) throw Error('Return to the studio’s chat before sending, or reopen the studio in the selected chat.');
       const latest=await request('read'); receive({type:'state',...latest}); await sync();
+      if (attachment !== null) {
+        if (await this.astra.send(this,attachment,question) && question === this.question.trim()) this.question = '';
+        return;
+      }
       const queued=this.sendLabel==='Queue';
       const {sendMessage}=await import('/index.js');
       const sent=await sendMessage({ message:this.question.trim(), context:this.context, attachments:[], preserveInput:true });
@@ -406,7 +425,7 @@ export const store = createStore('strudelStudio', {
     const a=this.code.split('\n'),b=scene.code.split('\n');let start=0,end=0;while(start<a.length&&start<b.length&&a[start]===b[start])start++;while(end<a.length-start&&end<b.length-start&&a[a.length-1-end]===b[b.length-1-end])end++;
     return a.slice(start,a.length-end).map(x=>'− '+x).concat(b.slice(start,b.length-end).map(x=>'+ '+x)).join('\n')||'Identical to the current code';
   },
-  async reconnect(takeover=false) { try {runtime?.close();runtime=null;clearInterval(timer);await this.start(panel,takeover);}catch(e){this.loading=false;notify(e);} },
+  async reconnect(takeover=false) { try {this.astra.update(null);runtime?.close();runtime=null;clearInterval(timer);await this.start(panel,takeover);}catch(e){this.loading=false;notify(e);} },
   async insertSound(sound) {
     const latest=await request('read');receive({type:'state',...latest});
     await this.action('apply_patch',{changes:[{from:this.selection.from,to:this.selection.to,insert:`s(${JSON.stringify(sound)})`}]});
@@ -415,6 +434,7 @@ export const store = createStore('strudelStudio', {
     if(element && element!==panel)return;
     if(tearingDown)return tearingDown;
     if(disposed && !runtime && !panel)return;
+    this.astra.update(null);
     lifecycle++;bootController?.abort();disposed=true;clearInterval(timer);clearInterval(canvasWatcher);canvasWatcher=null;
     this.loaded=false;this.playing=false;this.connected=false;this.loading=false;
     const stopping=request('stop').catch(()=>{}),closingRuntime=runtime;
