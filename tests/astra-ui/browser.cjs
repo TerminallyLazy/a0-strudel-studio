@@ -172,10 +172,10 @@ async function main() {
       await send.click();
       await wait(() => window.sent.length === 1);
       assert.deepEqual(await page.evaluate(()=>sent[0]),{message:'Use the normal chat path',context:'chat-1',attachments:[],preserveInput:true});
-      const caps = {model:'gpt-6.3-astra',enabled:true,audio:true,video:true,max_bytes:4194304,max_duration_ms:3500};
+      const caps = {model:'gpt-6.3-astra',provider:'openai',enabled:true,audio:true,video:true,max_bytes:4194304,max_duration_ms:3500};
       const configure = cap => page.evaluate(async cap=>{
         window.astra = cap;
-        await (await import('/plugins/strudel_studio/webui/studio-store.js?v=3')).sync();
+        await (await import('/plugins/strudel_studio/webui/studio-store.js?v=4')).sync();
       },cap);
       const phase = value => page.waitForFunction(v=>Alpine.store('strudelStudio').astra.phase === v,value);
       const toggle = page.locator('.studio-clip-toggle');
@@ -198,10 +198,10 @@ async function main() {
         if (process.env.UI_SCREENSHOTS) await page.screenshot({path:path.join(process.env.UI_SCREENSHOTS,name+'.png')});
       };
       assert.equal(await toggle.count(),0);
-      await configure({...caps,enabled:false,audio:false,video:false,error:'Use direct OpenAI authentication.'});
+      await configure({...caps,enabled:false,audio:false,video:false,error:'Choose Codex/ChatGPT Account or OpenAI for Astra clips.'});
       await toggle.click();
       assert.equal(await record.count(),0);
-      await page.getByText('Use direct OpenAI authentication.').waitFor();
+      await page.getByText('Choose Codex/ChatGPT Account or OpenAI for Astra clips.').waitFor();
       await configure(caps);
       await toggle.click();
       await record.click();
@@ -278,7 +278,7 @@ async function main() {
       assert.equal(await question.inputValue(),'');
       const request = await page.evaluate(()=>uploads.at(-1));
       const {media,...metadata} = request;
-      assert.deepEqual(metadata,{action:'astra_ask',context:'chat-1',piece:'tune-1',token:'test-only',question:'What changed?'});
+      assert.deepEqual(metadata,{action:'astra_ask',provider:'openai',context:'chat-1',piece:'tune-1',token:'test-only',question:'What changed?'});
       verifyMedia(media,true,true);
       console.log('PASS synchronized A4→A5 edit, retry, one-shot authenticated submission to the API double');
 
@@ -311,6 +311,45 @@ async function main() {
       await configure(null);
       await wait(()=>window.uploadAborted && !Alpine.store('strudelStudio').busy);
       assert.equal(await question.inputValue(),'Cancel this pending transfer');
+      await page.evaluate(()=>window.holdUpload=false);
+      const account = {...caps,provider:'codex_oauth',max_duration_ms:1500};
+      await configure(account);
+      await toggle.click();
+      await choose.selectOption('both');
+      await page.getByText(/your ChatGPT account .*two frames per second/).waitFor();
+      await toggle.click();
+      await begin('audio');
+      await phase('ready');
+      await configure({...account,provider:'openai'});
+      await phase('idle');
+      assert.equal(await page.evaluate(()=>uploads.length),5,'Provider switch sent a clip');
+      for (const mode of ['audio','video','both']) {
+        await configure({...account,max_duration_ms:mode==='both'?10000:1500});
+        await begin(mode);
+        await phase('ready');
+        await release();
+        await question.fill('Check my Studio clip with Codex.');
+        await send.click();
+        await page.waitForFunction(()=>!Alpine.store('strudelStudio').busy);
+        assert.equal(await page.evaluate(()=>Alpine.store('strudelStudio').astra.error),'');
+        await phase('idle');
+        const {media,provider} = await page.evaluate(()=>uploads.at(-1));
+        assert.equal(provider,'codex_oauth');
+        assert(!media.data_base64 && !media.mime_type);
+        assert.equal(!!media.pcm_base64,mode!=='video');
+        if (media.audio) {
+          const pcm = Buffer.from(media.pcm_base64,'base64');
+          assert(Math.abs(pcm.length/192-media.duration_ms)<450);
+          assert(pcm.some(byte=>byte!==0),'Blank Codex audio');
+        }
+        assert.equal(media.frames_base64.length,media.video?Math.round(media.duration_ms/500):0);
+        if (media.video) {
+          assert(media.frames_base64.every(item=>item.startsWith('/9j/')));
+          assert(new Set(media.frames_base64).size>1,'No movement in sampled frames');
+        }
+        if (exportDir) fs.writeFileSync(path.join(exportDir,`codex-${mode}.json`),JSON.stringify(media));
+      }
+      console.log('PASS ChatGPT via Codex: audio, silent frames and eight-second combined clip; provider switch discards preview');
       await configure(caps);
       await begin('both');
       await music.waitForFunction(()=>tracks.some(t=>t.readyState==='live'));
@@ -330,7 +369,7 @@ async function main() {
       await music.waitForFunction(()=>tracks.some(t=>t.readyState==='live'));
       await page.evaluate(()=>Alpine.store('strudelStudio').cleanup());
       assert.equal(await page.locator('iframe').count(),0);
-      assert.equal(await page.evaluate(()=>uploads.length),5);
+      assert.equal(await page.evaluate(()=>uploads.length),8);
       assert.equal(await page.evaluate(()=>sent.length),1);
       console.log('PASS model change, context change and close; no unsolicited uploads, mic, display or camera');
       assert.deepEqual(pageErrors,[]);

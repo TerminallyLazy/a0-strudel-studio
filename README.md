@@ -12,7 +12,12 @@ Tested target: the Agent Zero v3 launcher image whose source is **pre-v3.3**, co
 
 ## Optional Astra clips
 
-With the current chat set to direct OpenAI `gpt-6.3-astra` in Responses mode, open **Astra clip** in the Agent Zero pane. Choose **Music** for audio only. Both video modes show **visible editor lines and the live visualizer**, not a screen capture. Code, comments and URLs in those lines may be sensitive. Review the preview and discard private material. Only **Send clip** shares the recording with OpenAI. Requires an OpenAI API key and FFmpeg’s `ffprobe` on the Agent Zero server, plus compatible browser codecs. Video uses a temporary OpenAI Files upload. Normal Send shares no clip. See [setup, privacy, formats and limits](docs/astra-av.md).
+Select `gpt-6.3-astra` in Responses mode and open **Astra clip** in the Agent Zero pane. Choose **Music**, **Music + video**, or **Video only**. Video shows visible editor lines and the live visualizer, not your screen. Review the preview for sensitive code, comments and URLs. Only **Send clip** shares the recording.
+
+- **ChatGPT subscription:** Connect **Codex/ChatGPT Account** in Agent Zero’s OAuth Connections and select it for this chat. No OpenAI API key or server FFmpeg is needed. Codex receives the music as audio and the video as two frames per second. Your account must support Astra and the selected inputs.
+- **OpenAI API:** Use a server-side API key and `ffprobe`. Video uses a temporary OpenAI Files upload.
+
+Studio never switches between the two to retry a clip. See [setup, privacy, formats and limits](docs/astra-av.md).
 
 ## Work together
 

@@ -11,14 +11,38 @@ from . import astra_media, service
 
 MODEL = 'gpt-6.3-astra'
 BASE = 'https://api.openai.com/v1'
+CODEX = 'codex_oauth'
+CODEX_DEFAULT = 'http://127.0.0.1/oauth/codex/v1'
 PENDING_SECONDS = 60
 
 
-def _direct(settings):
-    return (all(str(settings.get(name) or BASE).rstrip('/') == BASE
+def _route(settings, base):
+    # The bundled provider advertises a portless loopback URL even when the
+    # runtime listens on a different port. Always use the actual runtime port.
+    allowed = (BASE,) if base == BASE else (CODEX_DEFAULT, base)
+    return (all(str(settings.get(name) or base).rstrip('/') in allowed
                 for name in ('api_base', 'base_url', 'api_base_url', 'openai_api_base'))
             and settings.get('custom_llm_provider') in (None, '', 'openai')
             and not any(settings.get(name) for name in ('oauth', 'access_token', 'azure_ad_token')))
+
+
+def _codex_proxy():
+    # Only the framework's authenticated, same-process Codex route. Neither the
+    # preset nor a browser field can supply the destination for a recording.
+    from helpers import runtime
+    port = int(runtime.get_web_ui_port())
+    return f'http://127.0.0.1:{port}/oauth/codex/v1'
+
+
+def _codex_ready():
+    try:
+        from plugins._oauth.helpers.config import codex_config, DEFAULT_CODEX_BASE_URL
+        from plugins._oauth.helpers.providers import get_provider
+        cfg = codex_config()
+        return (cfg['enabled'] and cfg['upstream_base_url'] == DEFAULT_CODEX_BASE_URL
+                and cfg['proxy_base_path'] == '/oauth/codex' and get_provider(CODEX).is_connected())
+    except Exception:
+        return False
 
 
 def _responses(kwargs):
@@ -38,19 +62,33 @@ def capability(agent):
         if cfg.get('name') != MODEL:
             return None
         kwargs = cfg.get('kwargs') or {}
-        if cfg.get('provider') != 'openai' or not _direct(cfg) or not _direct(kwargs):
-            return {**disabled, 'error': 'Select the direct OpenAI provider for Astra clips.'}
+        provider = cfg.get('provider')
+        if provider == CODEX:
+            if not _codex_ready():
+                return {**disabled, 'error': 'Connect your Codex/ChatGPT account in Agent Zero OAuth Connections.'}
+            base = _codex_proxy()
+            # Agent Zero merges the provider defaults only when building the model.
+            from helpers.providers import get_provider_config
+            defaults = (get_provider_config('chat', CODEX) or {}).get('kwargs', {})
+            kwargs = {**defaults, **kwargs}
+        elif provider == 'openai':
+            base = BASE
+        else:
+            return {**disabled, 'error': 'Choose Codex/ChatGPT Account or OpenAI for Astra clips.'}
+        if not _route(cfg, base) or not _route(kwargs, base):
+            return {**disabled, 'error': 'Use the default endpoint for the selected Astra provider.'}
         if not _responses(kwargs) or not callable(getattr(agent, 'call_chat_model_turn', None)):
             return {**disabled, 'error': 'Select Responses API mode on an Agent Zero version with native Responses turns.'}
-        import models
-        if not _has_key(kwargs.get('api_key') or cfg.get('api_key') or models.get_api_key_raw('openai')):
-            return {**disabled, 'error': 'Configure an OpenAI API key on the Agent Zero server.'}
-        if not shutil.which('ffprobe'):
-            return {**disabled, 'error': 'Install FFmpeg (ffprobe) on the Agent Zero server to share clips.'}
+        if provider == 'openai':
+            import models
+            if not _has_key(kwargs.get('api_key') or cfg.get('api_key') or models.get_api_key_raw('openai')):
+                return {**disabled, 'error': 'Configure an OpenAI API key or select your connected Codex/ChatGPT account.'}
+            if not shutil.which('ffprobe'):
+                return {**disabled, 'error': 'Install FFmpeg (ffprobe) on the Agent Zero server for OpenAI API clips.'}
     except Exception:
         # Older Agent Zero builds may not have the model-config plugin at all.
         return None
-    return {'model': MODEL, 'enabled': True, 'audio': True, 'video': True,
+    return {'model': MODEL, 'provider': provider, 'enabled': True, 'audio': True, 'video': True,
             'max_bytes': astra_media.MAX_BYTES, 'max_duration_ms': astra_media.MAX_DURATION_MS}
 
 
@@ -61,10 +99,12 @@ def describe(context, result):
     return result
 
 
-def _require_astra(agent):
+def _require_astra(agent, provider):
     info = capability(agent) or {}
     if not info.get('enabled'):
-        raise service.StudioError(info.get('error') or 'Select OpenAI gpt-6.3-astra to share a clip.')
+        raise service.StudioError(info.get('error') or 'Select gpt-6.3-astra to share a clip.')
+    if info['provider'] != provider:
+        raise service.StudioError('The Astra provider changed. Record a new clip.')
 
 
 @dataclass(repr=False)
@@ -74,6 +114,7 @@ class _Pending:
     session: dict
     piece: str
     message_id: str
+    provider: str
     clip: astra_media.Clip | None = None
 
     def check(self):
@@ -86,7 +127,7 @@ class _Pending:
                     or service.active(context_id, scope) is not self.session
                     or self.session['piece'] != self.piece):
                 raise service.StudioError('The Studio session or piece changed. Record again.')
-        _require_astra(self.agent)
+        _require_astra(self.agent, self.provider)
 
     def expire(self):
         with service.LOCK:
@@ -115,10 +156,13 @@ async def ask(context, scope, body):
     question = body.get('question')
     if not isinstance(question, str) or not question.strip() or len(question) > 16_000:
         raise service.StudioError('Ask a question up to 16,000 characters long.')
-    ticket = _Pending(context, context.get_agent(), session, body.get('piece'), str(uuid.uuid4()))
+    # The browser echoes the reviewed route as a precondition, never as routing authority.
+    ticket = _Pending(context, context.get_agent(), session, body.get('piece'), str(uuid.uuid4()),
+                      body.get('provider', 'openai'))
     ticket.check()
     _idle(context)
-    ticket.clip = await asyncio.to_thread(astra_media.validate, body.get('media'))
+    validate = astra_media.validate_codex if ticket.provider == CODEX else astra_media.validate
+    ticket.clip = await asyncio.to_thread(validate, body.get('media'))
     data = {'message': question.strip(), 'attachment_paths': []}
     await extension.call_extensions_async('user_message_ui', agent=ticket.agent, data=data)
     if data.get('model_not_configured') or data.get('attachment_paths') or not data.get('message'):
@@ -178,12 +222,20 @@ class _AstraTurn:
         agent = self.ticket.agent
         conf = getattr(self.model, 'a0_model_conf', None)
         kwargs = getattr(self.model, 'kwargs', {})
+        provider = self.ticket.provider
+        base = _codex_proxy() if provider == CODEX else BASE
+        trusted = _has_key(kwargs.get('api_key'))
+        if provider == CODEX:
+            from plugins._oauth.helpers.providers import get_provider
+            trusted = (trusted and bool(kwargs.get('api_base'))
+                       and kwargs['api_key'] == get_provider(CODEX).api_key())
         if (getattr(agent.last_user_message, 'id', None) != self.ticket.message_id
                 or agent.loop_data.iteration != 0 or getattr(conf, 'name', None) != MODEL
-                or conf.provider != 'openai' or not _direct({'api_base': conf.api_base})
+                or conf.provider != provider or not _route({'api_base': conf.api_base}, base)
                 or self.model.provider != 'openai' or self.model.model_name != 'openai/' + MODEL
-                or not _direct(kwargs) or not _responses(kwargs) or not _has_key(kwargs.get('api_key'))):
+                or not _route(kwargs, base) or not _responses(kwargs) or not trusted):
             raise service.StudioError('The active Astra turn changed. The clip was not attached.')
+        return base
 
     async def unified_turn(self, *, messages, rate_limiter_callback=None, response_callback=None, **kwargs):
         import models

@@ -29,7 +29,7 @@ for file in sorted(root.rglob('*')):
     target.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(file,target)
     included.append(relative)
-archive=destination/'strudel_studio-0.2.0.zip'
+archive=destination/'strudel_studio-0.2.1.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as zipped:
     for relative in included:
         info=zipfile.ZipInfo(relative.as_posix(),date_time=(2026,11,28,0,0,0))

@@ -3,7 +3,7 @@ import { callJsonApi } from '/js/api.js';
 import { getNamespacedClient } from '/js/websocket.js';
 import { toastFrontendError, toastFrontendSuccess, toastFrontendInfo } from '/components/notifications/notification-store.js';
 import { createStudioFrame } from './frame.js?v=3';
-import { createAstraShare } from './astra-share.js';
+import { createAstraShare } from './astra-share.js?v=4';
 import { renderSafeMarkdown } from '/js/safe-markdown.js';
 import { store as messageQueue } from '/components/chat/message-queue/message-queue-store.js';
 import { store as chats } from '/components/sidebar/chats/chats-store.js';

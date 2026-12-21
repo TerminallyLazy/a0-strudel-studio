@@ -1,6 +1,6 @@
 <html>
 <head>
-  <script type="module" src="/plugins/strudel_studio/webui/studio-store.js?v=3"></script>
+  <script type="module" src="/plugins/strudel_studio/webui/studio-store.js?v=4"></script>
   <link rel="stylesheet" href="/plugins/strudel_studio/webui/studio.css?v=3">
 </head>
 <body>
@@ -108,14 +108,14 @@
                   <button type="button" class="surface-button studio-clip-record" aria-describedby="studio-clip-source studio-clip-consent" @click="s.astra.record(s,$event)" :disabled="s.busy || !s.loaded || !s.connected" x-text="'Record '+s.astra.seconds+' s'"></button>
                 </div>
                 <p id="studio-clip-source" x-text="s.astra.format?.video ? 'Video shows visible editor lines and the live visualizer. Code, comments and URLs may be sensitive. No screen, mic or camera capture.' : 'Studio output only. No microphone.'"></p>
-                <p id="studio-clip-consent">Only Send clip shares this recording with Astra.</p>
+                <p id="studio-clip-consent" x-text="s.astra.provider==='codex_oauth' ? 'Only Send clip shares this recording via your ChatGPT account (Codex).' + (s.astra.format?.video ? ' Video is shared as two frames per second.' : '') : 'Only Send clip shares this recording with Astra.'"></p>
               </div>
             </template>
             <p x-show="s.astra.phase==='setup' && s.astra.reason" x-text="s.astra.reason"></p>
             <p class="studio-clip-active" role="status" x-show="s.astra.recording" x-text="'Recording '+s.astra.format?.label+' · '+s.astra.remaining+' s'"></p>
             <template x-if="s.astra.attached">
               <div>
-                <p role="status" x-text="s.astra.format.label+' attached · '+s.astra.seconds+' s'"></p>
+                <p role="status" x-text="s.astra.format.label+' attached · '+s.astra.seconds+' s'+(s.astra.provider==='codex_oauth'?' · ChatGPT (Codex)':'')"></p>
                 <template x-if="s.astra.format.video">
                   <div>
                     <video controls playsinline :src="s.astra.preview" aria-label="Preview Studio clip" aria-describedby="studio-clip-warning"></video>
